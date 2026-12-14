@@ -18,16 +18,18 @@
   min-width: 0;
 }
 
-.label {
-  margin: 0 0 16px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.school {
-  margin: 0 0 20px;
+/* Same size as the Experience heading. */
+.title {
+  margin: 0 0 40px;
   font-size: clamp(72px, 10vw, 150px);
   line-height: 0.85;
+}
+
+/* Same size as the company names in Experience. */
+.school {
+  margin: 0 0 14px;
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 0.9;
 }
 
 .degree {
@@ -40,7 +42,8 @@
   margin: 0;
   max-width: 44ch;
   font-size: 18px;
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 @media (max-width: 820px) {

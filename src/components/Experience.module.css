@@ -15,16 +15,38 @@
   line-height: 0.85;
 }
 
+/*
+ * Each job: the name and role beside its drawing, then two balanced columns,
+ * who it was for and what I did on the left, the numbers and technologies on the right.
+ */
 .job {
   display: grid;
-  grid-template-columns: 200px 1fr 1.1fr;
-  gap: 24px 48px;
-  padding: 40px 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'head head'
+    'main side';
+  gap: 28px 64px;
+  padding: 40px 0 48px;
   border-top: 2px solid var(--ink);
 }
 
+.head {
+  grid-area: head;
+}
+
+.main {
+  grid-area: main;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.side {
+  grid-area: side;
+}
+
 .dates {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
@@ -41,41 +63,94 @@
 }
 
 .nameLong {
-  font-size: clamp(40px, 4vw, 60px);
+  font-size: clamp(40px, 4.4vw, 68px);
 }
 
+/* Role, team and location on one line, with a slash between. */
 .role {
-  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 12px 0 0;
   font-size: 17px;
+  line-height: 1.4;
+}
+
+.role span + span::before {
+  content: '/';
+  margin: 0 10px;
+  font-weight: 400;
+}
+
+.title3 {
+  font-weight: 700;
+}
+
+.meta {
   font-weight: 600;
 }
 
-.detail {
-  font-size: 17px;
-  line-height: 1.6;
-}
-
+/* Who the work was for. */
 .summary {
-  margin: 0 0 12px;
+  margin: 0;
+  max-width: 60ch;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
 }
 
 .points {
-  margin: 0;
+  margin: 20px 0 0;
   padding-left: 20px;
 }
 
-/* Set by the script only when motion is allowed, so the drawings never stay hidden without it. */
-[data-reveal] .art {
-  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+.points li + li {
+  margin-top: 6px;
 }
 
-[data-reveal] .job:not([data-in]) .art {
-  opacity: 0;
-  transform: translateX(-50px);
+/* The headline numbers. */
+.impact {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 28px;
+  margin: 0;
+  padding: 0;
 }
 
-[data-reveal] .job:nth-of-type(2):not([data-in]) .art {
-  transform: translateX(-160px);
+.impact li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value {
+  font-size: 56px;
+  line-height: 0.85;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.stack li {
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 @media (max-width: 820px) {
@@ -85,6 +160,32 @@
 
   .job {
     grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-areas: 'head' 'main' 'side';
+    gap: 20px;
+  }
+
+  .role {
+    flex-direction: column;
+  }
+
+  .role span + span::before {
+    content: none;
+  }
+
+  .impact {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .impact li {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .value {
+    flex: none;
+    min-width: 3.2em;
+    font-size: 44px;
   }
 }

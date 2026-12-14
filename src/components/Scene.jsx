@@ -8,6 +8,7 @@ const STEP = 16;
  * The moving background, fixed behind everything. It paints each section's colour
  * (from its data-bg), rolls the next section in on a wave as it comes up the screen,
  * and draws flowing lines across the page, black over light colours and white over dark.
+ * The black lines are fainter, so they don't fight the text on the light sections.
  * Content marked data-rise lifts into place as its section arrives.
  */
 export default function Scene() {
@@ -64,7 +65,8 @@ export default function Scene() {
       ctx.lineWidth = 2;
       for (let k = 0; k < LINES; k++) {
         const base = ((k + 0.5) * height) / LINES;
-        ctx.strokeStyle = `rgba(${inks[sectionAt(base, tops)]},0.22)`;
+        const ink = inks[sectionAt(base, tops)];
+        ctx.strokeStyle = `rgba(${ink},${ink === '0,0,0' ? 0.11 : 0.22})`;
         ctx.beginPath();
         for (let x = 0; x <= width + STEP; x += STEP) {
           const y = tideLineY(k, LINES, x, height, t, window.scrollY, pointer.x, pointer.y);

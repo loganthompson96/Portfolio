@@ -10,15 +10,9 @@ const SECTIONS = [
   { id: 'education', label: 'Education' },
 ];
 
-// The phone menu: every place on the page, as big stickers.
-const MENU = [
-  ...SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label })),
-  { href: '#contact', label: 'Say hello' },
-  { href: person.resume, label: 'Resume', external: true },
-  { href: person.github, label: 'GitHub' },
-  { href: person.linkedin, label: 'LinkedIn' },
-];
-const MENU_COLORS = ['', 'coral', '', 'teal', 'sand', '', 'seafoam'];
+// The phone menu: every section of the page, as big stickers. Resume, GitHub and LinkedIn are by the photo and in Say hello.
+const MENU = [...SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label })), { href: '#contact', label: 'Say hello' }];
+const MENU_COLORS = ['', 'coral', '', 'teal'];
 
 export default function Header() {
   const barRef = useRef(null);
@@ -99,11 +93,6 @@ export default function Header() {
                 {label}
               </a>
             ))}
-            <a href={person.resume} target="_blank" rel="noopener">
-              Resume
-            </a>
-            <a href={person.github}>GitHub</a>
-            <a href={person.linkedin}>LinkedIn</a>
           </nav>
           <a href="#contact" className={`${stickers.sticker} ${stickers.coral} ${styles.hello}`} style={{ '--t': '2deg' }}>
             <Icon name="hello" size={18} />
@@ -134,14 +123,13 @@ export default function Header() {
             </button>
           </div>
           <nav aria-label="Sections" className={styles.menuLinks}>
-            {MENU.map(({ href, label, external }, i) => (
+            {MENU.map(({ href, label }, i) => (
               <a
                 key={label}
                 href={href}
                 className={`${stickers.sticker} ${stickers.big} display ${MENU_COLORS[i] ? stickers[MENU_COLORS[i]] : ''}`}
                 style={{ '--t': `${[-3, 2, -2, 3, -1.5, 2.5, -2.5][i]}deg` }}
                 onClick={() => setMenuOpen(false)}
-                {...(external ? { target: '_blank', rel: 'noopener' } : {})}
               >
                 {label}
               </a>

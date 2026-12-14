@@ -1,59 +1,54 @@
-import { useEffect, useRef } from 'react';
 import { jobs, sectionColors } from '../content.js';
 import styles from './Experience.module.css';
-import JobArt from './JobArt.jsx';
 
 export default function Experience() {
-  const listRef = useRef(null);
-
-  // Each job's drawing drives in from the left as the job scrolls into view.
-  useEffect(() => {
-    const list = listRef.current;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (still || typeof IntersectionObserver !== 'function') return undefined;
-    const items = Array.from(list.children);
-    list.dataset.reveal = 'true';
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.dataset.in = 'true';
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.35 },
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section id="experience" className={styles.section} data-bg={sectionColors.experience} aria-labelledby="experience-title">
       <div className={`${styles.body} lift`} data-rise>
         <h2 id="experience-title" className={`${styles.title} display`}>
           Experience
         </h2>
-        <div ref={listRef}>
+        <div>
           {jobs.map((job) => (
             <article key={job.company} className={styles.job}>
-              <div>
+              <header className={styles.head}>
                 <p className={styles.dates}>{job.dates}</p>
-                <div className={styles.art}>
-                  <JobArt kind={job.art} />
-                </div>
-              </div>
-              <div>
                 <h3 className={`${job.longName ? styles.nameLong : styles.name} display`}>{job.company}</h3>
-                <p className={styles.role}>{job.role}</p>
-              </div>
-              <div className={styles.detail}>
-                <p className={styles.summary}>{job.summary}</p>
-                <ul className={styles.points}>
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
+                <p className={styles.role}>
+                  {[job.role, job.location].filter(Boolean).map((part, i) => (
+                    <span key={part} className={i === 0 ? styles.title3 : styles.meta}>
+                      {part}
+                    </span>
                   ))}
-                </ul>
+                </p>
+              </header>
+              <div className={styles.main}>
+                <p className={styles.summary}>{job.summary}</p>
+                {job.points.length > 0 && (
+                  <ul className={styles.points}>
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className={styles.side}>
+                {job.impact.length > 0 && (
+                  <ul className={styles.impact} aria-label="Impact">
+                    {job.impact.map((item) => (
+                      <li key={item.value}>
+                        <span className={`${styles.value} display`}>{item.value}</span> <span className={styles.label}>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {job.stack.length > 0 && (
+                  <ul className={styles.stack} aria-label={`Technologies used at ${job.company}`}>
+                    {job.stack.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </article>
           ))}

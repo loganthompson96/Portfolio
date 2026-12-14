@@ -11,8 +11,8 @@ const TILTS = [8, -11, 14, -17, 9, -12, 15, -18];
 const QUICK = [
   { href: '#projects', label: 'See my projects', icon: 'grid', color: 'black', tilt: '-3deg' },
   { href: person.resume, label: 'View my resume', icon: 'doc', color: 'sand', tilt: '2deg', external: true },
-  { href: person.github, label: 'GitHub', icon: 'code', color: 'teal', tilt: '-2deg' },
-  { href: person.linkedin, label: 'LinkedIn', icon: 'linkedin', color: '', tilt: '3deg' },
+  { href: person.github, label: 'GitHub', icon: 'code', color: 'teal', tilt: '-2deg', external: true },
+  { href: person.linkedin, label: 'LinkedIn', icon: 'linkedin', color: '', tilt: '3deg', external: true },
 ];
 
 export default function Hero() {
@@ -58,7 +58,7 @@ export default function Hero() {
             className={`${stickers.sticker} ${color ? stickers[color] : ''}`}
             style={{ '--t': tilt }}
             href={href}
-            {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             <Icon name={icon} />
             {label}

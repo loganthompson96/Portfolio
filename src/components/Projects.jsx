@@ -119,11 +119,22 @@ export default function Projects() {
               >
                 <h3 className={`${styles.name} display`}>{project.name}</h3>
                 <p className={styles.kind}>{project.kind}</p>
+                <ul className={styles.stack} aria-label="Built with">
+                  {project.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
                 <p className={styles.text}>{project.description}</p>
                 {project.links.length > 0 && (
                   <div className={styles.links}>
                     {project.links.map((link) => (
-                      <a key={link.href} href={link.href} aria-label={`${project.name}: ${link.label}`}>
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        aria-label={`${project.name}: ${link.label}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {link.label}
                       </a>
                     ))}

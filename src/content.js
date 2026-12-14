@@ -40,32 +40,40 @@ export const sectionColors = {
   contact: '#FF8C69',
 };
 
+/*
+ * location: shown beside the role. summary: who you built for. stack: technology tags.
+ * impact: the headline numbers, value big and label small. points: the rest of the work, briefly.
+ * Leave a list empty to hide it.
+ */
 export const jobs = [
   {
     company: 'WinCo Foods',
-    role: 'Software engineer',
+    role: 'Software Engineer',
+    location: 'Boise, Idaho',
     dates: 'Jun 2026 to now',
-    summary: '[One or two sentences on what you build at WinCo and who uses it.]',
-    points: [
-      "[A project or result you're proud of]",
-      '[Another one, with a number if you have it]',
-      '[Stack: languages and tools you use there]',
-    ],
-    art: 'store',
+    summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
+    stack: [],
+    impact: [],
+    points: ["[A project or result you're proud of]", '[Another one, with a number if you have it]'],
   },
   {
     company: 'American Credit Acceptance',
-    role: 'Software engineer',
+    role: 'Software Engineer',
+    location: 'Boise, Idaho',
     dates: 'Nov 2022 to Jun 2026',
     summary:
-      'Architected a full-stack .NET, Angular and AWS ECS application, shipped through Bamboo CI/CD gated by SonarQube and JFrog Xray.',
+      'Built full-stack web apps for the servicing side of an auto lender: the tools the business uses to manage loans after they are made, from vehicle recovery to valuations and reporting.',
+    stack: ['C# / .NET', 'Angular', 'AWS', 'SQL', 'Bamboo'],
+    impact: [
+      { value: '$2.9M', label: 'in business value from faster vehicle recovery, with new repossession logic in .NET' },
+      { value: '$500k', label: 'a year in revenue from an Angular front end on a vehicle valuation API' },
+      { value: '98%', label: 'shorter load times from rewriting database queries and lazy loading' },
+    ],
     points: [
-      '$2.9M from repossession logic in .NET',
-      '$500k a year from a valuation API front end in Angular',
-      '98% faster page loads from query and lazy-loading work',
+      'Architected cloud applications on .NET, Angular and AWS, built to scale and deploy reliably',
+      'Built and maintained the Bamboo CI/CD pipelines, with SonarQube and JFrog Xray checking code quality and security before every release',
     ],
     longName: true,
-    art: 'car',
   },
 ];
 
@@ -77,6 +85,7 @@ export const education = {
 };
 
 /*
+ * kind: what it is. stack: technology tags.
  * screens: the app's screens, first one shown first. label names it under its thumbnail.
  * shape: 'phone' for tall screenshots, 'wide' for browser ones.
  * color: the panel behind the screenshots.
@@ -87,7 +96,8 @@ export const education = {
 export const projects = [
   {
     name: 'DriveWise',
-    kind: 'iOS app built with Swift, SwiftUI and MapKit',
+    kind: 'iOS app',
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'MVVM'],
     description:
       'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
     screens: [
@@ -102,7 +112,8 @@ export const projects = [
   },
   {
     name: 'FinanceTracker',
-    kind: 'Full-stack web app built with .NET 10, React 19 and PostgreSQL',
+    kind: 'Full-stack web app',
+    stack: ['.NET 10', 'React 19', 'PostgreSQL', 'MCP'],
     description:
       'A private dashboard that brings bank, brokerage, crypto and loan accounts into one view. Data stays encrypted behind a master password, and a built-in MCP server lets Claude answer questions about spending and net worth.',
     screens: [
@@ -117,7 +128,8 @@ export const projects = [
   },
   {
     name: 'PokerTracker',
-    kind: 'Full-stack web app built with React, Node, Express and PostgreSQL',
+    kind: 'Full-stack web app',
+    stack: ['React', 'Node', 'Express', 'PostgreSQL'],
     description:
       'Season standings for a recurring home game. Players log their own results, admins close each night only once it balances to zero, and access is by invitation.',
     screens: [
@@ -131,7 +143,8 @@ export const projects = [
   },
   {
     name: 'Athena',
-    kind: 'iOS app on the App Store, built with Swift, SwiftUI and Firebase',
+    kind: 'iOS app on the App Store',
+    stack: ['Swift', 'SwiftUI', 'Firebase', 'Cloud Firestore'],
     description: 'A reading tracker with Google Books search, annotations and reading streaks, synced across devices.',
     screens: [
       { label: 'Library', image: athena, alt: "Athena's library, showing three books in progress" },

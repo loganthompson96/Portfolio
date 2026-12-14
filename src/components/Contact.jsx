@@ -8,8 +8,8 @@ const handle = (url) => url.replace(/\/$/, '').split('/').pop();
 // One sticker card for each way to reach me.
 const CARDS = [
   { href: `mailto:${person.email}`, label: 'Email', value: person.email, icon: 'mail', color: 'seafoam', tilt: '-3deg' },
-  { href: person.github, label: 'GitHub', value: handle(person.github), icon: 'code', color: 'teal', tilt: '2deg' },
-  { href: person.linkedin, label: 'LinkedIn', value: handle(person.linkedin), icon: 'linkedin', color: 'sand', tilt: '-2deg' },
+  { href: person.github, label: 'GitHub', value: handle(person.github), icon: 'code', color: 'teal', tilt: '2deg', external: true },
+  { href: person.linkedin, label: 'LinkedIn', value: handle(person.linkedin), icon: 'linkedin', color: 'sand', tilt: '-2deg', external: true },
   { href: person.resume, label: 'Resume', value: 'View the PDF', icon: 'doc', color: '', tilt: '3deg', external: true },
 ];
 
@@ -25,7 +25,7 @@ export default function Contact() {
               href={href}
               className={`${stickers.sticker} ${stickers.card} ${color ? stickers[color] : ''} ${styles.card}`}
               style={{ '--t': tilt }}
-              {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <Icon name={icon} size={30} />
               <span className={`${styles.label} display`}>{label}</span>{' '}
