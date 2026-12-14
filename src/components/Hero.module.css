@@ -1,5 +1,7 @@
+/* z-index keeps everything in the hero above the moving background, even what goes static on phones. */
 .hero {
   position: relative;
+  z-index: 1;
   height: min(100vh, 900px);
   min-height: 720px;
   overflow: hidden;
@@ -108,7 +110,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 96px 24px 0;
+    padding: 128px 24px 0;
   }
 
   .word {

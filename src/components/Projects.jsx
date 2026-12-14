@@ -3,8 +3,8 @@ import { projects, sectionColors } from '../content.js';
 import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip } from '../lib/showcase.js';
 import styles from './Projects.module.css';
 
-/** Below this width the showcase stops pinning and lists each project in turn. */
-const NARROW = '(max-width: 820px)';
+/** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
+const NARROW = '(max-width: 820px), (max-height: 600px)';
 
 /**
  * A pinned showcase: the section holds still for one screen-height per project.

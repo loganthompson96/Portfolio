@@ -73,11 +73,12 @@ a:focus-visible {
   display: block;
 }
 
-/* :where() keeps this at zero specificity, so a component's own position (sticky, absolute) wins. */
+/*
+ * Content sits above the background. :where() keeps this at zero specificity, so a component's
+ * own position (sticky, absolute) or z-index wins. Content must stay positioned, or the
+ * background paints over it.
+ */
 :where(.lift) {
   position: relative;
-}
-
-.lift {
   z-index: 1;
 }
