@@ -15,6 +15,7 @@ export default function Header() {
           Resume
         </a>
         <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
       </nav>
       <a href="#contact" className={styles.hello}>
         Say hello

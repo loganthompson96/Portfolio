@@ -22,8 +22,7 @@ npm run dev     # http://localhost:5173
 
 Every word on the page is in [`src/content.js`](src/content.js). Text in **[square brackets]** is a placeholder: fill those in before you deploy.
 
-- **WinCo:** start date, a sentence on what you build there, and two or three points.
-- **ACA:** your end date.
+- **WinCo:** a sentence on what you build there, and two or three points.
 - **Projects:** add public pages to a project's `links` list (`{ label, href }`), such as a repo or App Store page. FinanceTracker and PokerTracker have none yet because their repos are private: make a repo public first, or visitors get GitHub's 404. To change a screenshot, replace the file in `src/assets/`; `shape` is `'phone'` or `'wide'`. The FinanceTracker and PokerTracker screenshots show made-up demo data, not real accounts or players.
 - **Resume:** the site serves [`public/Logan-Thompson-Resume.pdf`](public/Logan-Thompson-Resume.pdf). Replace that file to update it. It's public once deployed, phone number included.
 

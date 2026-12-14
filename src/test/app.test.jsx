@@ -22,10 +22,12 @@ describe('App', () => {
     expect(screen.getByRole('img', { name: 'A banana slug crawling' })).toBeInTheDocument();
   });
 
-  it('links to email and GitHub', () => {
+  it('links to email, GitHub and LinkedIn', () => {
     render(<App />);
     expect(screen.getByRole('link', { name: person.email })).toHaveAttribute('href', `mailto:${person.email}`);
     expect(screen.getByRole('link', { name: /github\.com/ })).toHaveAttribute('href', person.github);
+    expect(screen.getByRole('link', { name: 'linkedin.com/in/loganthompson96' })).toHaveAttribute('href', person.linkedin);
+    for (const link of screen.getAllByRole('link', { name: 'LinkedIn' })) expect(link).toHaveAttribute('href', person.linkedin);
   });
 
   it('offers the resume to view and to download', () => {

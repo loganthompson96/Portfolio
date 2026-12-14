@@ -12,6 +12,7 @@ export const person = {
   headline: ['Software', 'Engineer'],
   email: 'loganthompson96@gmail.com',
   github: 'https://github.com/loganthompson96',
+  linkedin: 'https://www.linkedin.com/in/loganthompson96/',
   // Served from public/. Replace that file to update the resume.
   resume: './Logan-Thompson-Resume.pdf',
 };
@@ -32,7 +33,7 @@ export const jobs = [
   {
     company: 'WinCo Foods',
     role: 'Software engineer',
-    dates: '[START DATE] to now',
+    dates: 'Jun 2026 to now',
     summary: '[One or two sentences on what you build at WinCo and who uses it.]',
     points: [
       "[A project or result you're proud of]",
@@ -44,7 +45,7 @@ export const jobs = [
   {
     company: 'American Credit Acceptance',
     role: 'Software engineer',
-    dates: 'Nov 2022 to [END DATE]',
+    dates: 'Nov 2022 to Jun 2026',
     summary:
       'Architected a full-stack .NET, Angular and AWS ECS application, shipped through Bamboo CI/CD gated by SonarQube and JFrog Xray.',
     points: [

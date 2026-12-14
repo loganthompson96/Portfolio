@@ -50,6 +50,7 @@ export default function Hero() {
           View my resume
         </a>
         <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
       </nav>
     </section>
   );

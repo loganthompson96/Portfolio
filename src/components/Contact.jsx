@@ -9,6 +9,7 @@ export default function Contact() {
         <div className={styles.links}>
           <a href={`mailto:${person.email}`}>{person.email}</a>
           <a href={person.github}>{person.github.replace('https://', '')}</a>
+          <a href={person.linkedin}>{person.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a>
         </div>
         <div className={styles.resume}>
           <a className={styles.button} href={person.resume} target="_blank" rel="noopener">
