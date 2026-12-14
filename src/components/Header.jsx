@@ -35,10 +35,17 @@ export default function Header() {
         return r.top <= edge && r.bottom > edge;
       });
       if (beneath) setUnder(beneath.dataset.bg);
-      const reading = SECTIONS.find(({ id }) => {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        return r && r.top <= 140 && r.bottom > 140;
-      });
+      // Say hello is too short to reach the top of the screen, so it counts once it fills the lower half,
+      // or the page has reached its end. Nothing in the bar is tagged then: Say hello is the sticker.
+      const contact = document.getElementById('contact')?.getBoundingClientRect();
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const onContact = atEnd || (contact && contact.top <= window.innerHeight / 2);
+      const reading = onContact
+        ? null
+        : SECTIONS.find(({ id }) => {
+            const r = document.getElementById(id)?.getBoundingClientRect();
+            return r && r.top <= 140 && r.bottom > 140;
+          });
       setCurrent(reading ? reading.id : null);
     };
     const onScroll = () => {
