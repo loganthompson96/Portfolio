@@ -1,0 +1,50 @@
+.section {
+  position: relative;
+}
+
+.body {
+  box-sizing: border-box;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 120px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  align-items: flex-end;
+}
+
+.text {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.label {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.school {
+  margin: 0 0 20px;
+  font-size: clamp(72px, 10vw, 150px);
+  line-height: 0.85;
+}
+
+.degree {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.blurb {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .body {
+    padding: 96px 24px;
+  }
+}

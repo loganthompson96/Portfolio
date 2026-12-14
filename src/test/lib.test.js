@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { inkFor, riseProgress, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
+import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip } from '../lib/showcase.js';
+
+describe('section waves', () => {
+  it('is flat when a section has just appeared and once it reaches the top', () => {
+    expect(waveSwell(800, 800)).toBeCloseTo(0);
+    expect(waveSwell(0, 800)).toBeCloseTo(0);
+    expect(waveEdgeY(123, 0, 800, 5000)).toBeCloseTo(0);
+  });
+
+  it('swells most halfway up the screen', () => {
+    expect(waveSwell(400, 800)).toBeCloseTo(1);
+  });
+});
+
+describe('background lines', () => {
+  it('centres each line on its own row when nothing moves', () => {
+    expect(tideLineY(0, 16, 0, 800, 0)).toBeCloseTo(25 + Math.sin(0) * 18 + Math.sin(0) * 8);
+  });
+
+  it('stirs most right under the pointer', () => {
+    expect(stir(100, 100, 100, 100)).toBe(1);
+    expect(stir(100, 100, 600, 100)).toBeLessThan(0.01);
+  });
+
+  it('draws white over dark colours and black over light ones', () => {
+    expect(inkFor('#062A3A')).toBe('255,255,255');
+    expect(inkFor('#CDEFEA')).toBe('0,0,0');
+  });
+
+  it('finds the section at a height on screen', () => {
+    expect(sectionAt(300, [-900, 200, 1200])).toBe(1);
+    expect(sectionAt(100, [-900, 200, 1200])).toBe(0);
+  });
+
+  it('rises content fully once its section is well up the screen', () => {
+    expect(riseProgress(800, 800)).toBe(0);
+    expect(riseProgress(0, 800)).toBe(1);
+  });
+});
+
+describe('projects showcase', () => {
+  it('runs from 0 to 1 while the section is pinned', () => {
+    expect(showcaseProgress(100, 4000, 1000)).toBe(0);
+    expect(showcaseProgress(-1500, 4000, 1000)).toBe(0.5);
+    expect(showcaseProgress(-5000, 4000, 1000)).toBe(1);
+  });
+
+  it('names each project in turn and ends on the last', () => {
+    expect(activeProject(0, 4)).toBe(0);
+    expect(activeProject(0.5, 4)).toBe(2);
+    expect(activeProject(1, 4)).toBe(3);
+  });
+
+  it('has each screenshot fully up by the time its project is reached', () => {
+    expect(screenshotRise(0, 0, 4)).toBe(1);
+    expect(screenshotRise(0, 1, 4)).toBe(0);
+    for (let i = 1; i < 4; i++) expect(screenshotRise(progressFor(i, 4), i, 4)).toBe(1);
+  });
+
+  it('hides a layer completely before it rises', () => {
+    expect(waveClip(0, 0)).toContain('0% 104.00%');
+    expect(waveClip(1, 0)).toContain('0% 0.00%');
+  });
+});

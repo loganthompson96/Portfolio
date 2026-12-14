@@ -1,0 +1,48 @@
+.slug {
+  flex: 1 1 360px;
+  display: flex;
+  justify-content: center;
+}
+
+.svg {
+  width: 100%;
+  max-width: 460px;
+  overflow: visible;
+}
+
+@keyframes inch {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(30px); }
+}
+
+@keyframes crawl {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.06) translateX(-6px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slug {
+    animation: inch 7s ease-in-out infinite alternate;
+  }
+
+  .body {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: crawl 1.6s ease-in-out infinite;
+  }
+
+  .stalk {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: wiggle 2.2s ease-in-out infinite;
+  }
+
+  .late {
+    animation-delay: -1.1s;
+  }
+}

@@ -1,0 +1,49 @@
+/* Sits over the top of the hero rather than pushing it down. */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+.name {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.hello {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  border-radius: 999px;
+}
+
+@media (max-width: 820px) {
+  .header {
+    padding: 24px;
+  }
+
+  .nav {
+    display: none;
+  }
+}
