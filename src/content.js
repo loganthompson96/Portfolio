@@ -6,6 +6,7 @@ import athenaBook from './assets/athena-book.jpg';
 import athenaInsights from './assets/athena-insights.jpg';
 import athenaSearch from './assets/athena-search.jpg';
 import athena from './assets/athena.jpg';
+import drivewiseAnalytics from './assets/drivewise-analytics.jpg';
 import drivewiseForecast from './assets/drivewise-forecast.jpg';
 import drivewiseLog from './assets/drivewise-log.jpg';
 import drivewise from './assets/drivewise.jpg';
@@ -90,9 +91,10 @@ export const projects = [
     description:
       'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
     screens: [
-      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map of Boise, with the selected zone showing $29 to $38 an hour' },
-      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: the best move right now and today's earnings by time of day" },
-      { label: 'Log earnings', image: drivewiseLog, alt: 'DriveWise form for logging the hours and earnings of a shift' },
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map of Boise, with Boise Towne Square selected: high demand for DoorDash and the live signals behind it' },
+      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now and today's best window" },
+      { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
+      { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
     ],
     shape: 'phone',
     links: [],
