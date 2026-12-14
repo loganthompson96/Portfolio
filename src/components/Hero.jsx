@@ -1,10 +1,19 @@
 import { useEffect, useRef } from 'react';
 import portrait from '../assets/portrait.png';
 import { person, sectionColors } from '../content.js';
+import Icon from './Icon.jsx';
 import styles from './Hero.module.css';
+import stickers from './Sticker.module.css';
 
 // Each letter falls (or, on the second line, rises) in at its own tilt.
 const TILTS = [8, -11, 14, -17, 9, -12, 15, -18];
+
+const QUICK = [
+  { href: '#projects', label: 'See my projects', icon: 'grid', color: 'black', tilt: '-3deg' },
+  { href: person.resume, label: 'View my resume', icon: 'doc', color: 'sand', tilt: '2deg', external: true },
+  { href: person.github, label: 'GitHub', icon: 'code', color: 'teal', tilt: '-2deg' },
+  { href: person.linkedin, label: 'LinkedIn', icon: 'linkedin', color: '', tilt: '3deg' },
+];
 
 export default function Hero() {
   const wordRef = useRef(null);
@@ -43,14 +52,18 @@ export default function Hero() {
       </h1>
       <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" />
       <nav className={styles.cta} aria-label="Quick links">
-        <a className={styles.dark} href="#projects">
-          See my projects
-        </a>
-        <a href={person.resume} target="_blank" rel="noopener">
-          View my resume
-        </a>
-        <a href={person.github}>GitHub</a>
-        <a href={person.linkedin}>LinkedIn</a>
+        {QUICK.map(({ href, label, icon, color, tilt, external }) => (
+          <a
+            key={label}
+            className={`${stickers.sticker} ${color ? stickers[color] : ''}`}
+            style={{ '--t': tilt }}
+            href={href}
+            {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            <Icon name={icon} />
+            {label}
+          </a>
+        ))}
       </nav>
     </section>
   );

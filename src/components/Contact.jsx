@@ -1,23 +1,37 @@
 import { person, sectionColors } from '../content.js';
+import Icon from './Icon.jsx';
 import styles from './Contact.module.css';
+import stickers from './Sticker.module.css';
+
+const handle = (url) => url.replace(/\/$/, '').split('/').pop();
+
+// One sticker card for each way to reach me.
+const CARDS = [
+  { href: `mailto:${person.email}`, label: 'Email', value: person.email, icon: 'mail', color: 'seafoam', tilt: '-3deg' },
+  { href: person.github, label: 'GitHub', value: handle(person.github), icon: 'code', color: 'teal', tilt: '2deg' },
+  { href: person.linkedin, label: 'LinkedIn', value: handle(person.linkedin), icon: 'linkedin', color: 'sand', tilt: '-2deg' },
+  { href: person.resume, label: 'Resume', value: 'View the PDF', icon: 'doc', color: '', tilt: '3deg', external: true },
+];
 
 export default function Contact() {
   return (
     <footer id="contact" className={styles.contact} data-bg={sectionColors.contact}>
       <div className={`${styles.body} lift`} data-rise>
         <h2 className={`${styles.title} display`}>Say hello</h2>
-        <div className={styles.links}>
-          <a href={`mailto:${person.email}`}>{person.email}</a>
-          <a href={person.github}>{person.github.replace('https://', '')}</a>
-          <a href={person.linkedin}>{person.linkedin.replace('https://www.', '').replace(/\/$/, '')}</a>
-        </div>
-        <div className={styles.resume}>
-          <a className={styles.button} href={person.resume} target="_blank" rel="noopener">
-            View my resume
-          </a>
-          <a href={person.resume} download="Logan-Thompson-Resume.pdf">
-            Download the PDF
-          </a>
+        <div className={styles.cards}>
+          {CARDS.map(({ href, label, value, icon, color, tilt, external }) => (
+            <a
+              key={label}
+              href={href}
+              className={`${stickers.sticker} ${stickers.card} ${color ? stickers[color] : ''} ${styles.card}`}
+              style={{ '--t': tilt }}
+              {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              <Icon name={icon} size={30} />
+              <span className={`${styles.label} display`}>{label}</span>{' '}
+              <span className={styles.value}>{value}</span>
+            </a>
+          ))}
         </div>
       </div>
     </footer>

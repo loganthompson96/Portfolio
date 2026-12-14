@@ -24,17 +24,32 @@ describe('App', () => {
 
   it('links to email, GitHub and LinkedIn', () => {
     render(<App />);
-    expect(screen.getByRole('link', { name: person.email })).toHaveAttribute('href', `mailto:${person.email}`);
-    expect(screen.getByRole('link', { name: /github\.com/ })).toHaveAttribute('href', person.github);
-    expect(screen.getByRole('link', { name: 'linkedin.com/in/loganthompson96' })).toHaveAttribute('href', person.linkedin);
+    expect(screen.getByRole('link', { name: `Email ${person.email}` })).toHaveAttribute('href', `mailto:${person.email}`);
+    expect(screen.getByRole('link', { name: 'GitHub loganthompson96' })).toHaveAttribute('href', person.github);
+    expect(screen.getByRole('link', { name: 'LinkedIn loganthompson96' })).toHaveAttribute('href', person.linkedin);
     for (const link of screen.getAllByRole('link', { name: 'LinkedIn' })) expect(link).toHaveAttribute('href', person.linkedin);
   });
 
-  it('offers the resume to view and to download', () => {
+  it('opens the resume from the bar, the quick links and Say hello', () => {
     render(<App />);
     expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', person.resume);
-    for (const link of screen.getAllByRole('link', { name: 'View my resume' })) expect(link).toHaveAttribute('href', person.resume);
-    expect(screen.getByRole('link', { name: 'Download the PDF' })).toHaveAttribute('download');
+    expect(screen.getByRole('link', { name: 'View my resume' })).toHaveAttribute('href', person.resume);
+    expect(screen.getByRole('link', { name: 'Resume View the PDF' })).toHaveAttribute('href', person.resume);
+  });
+
+  it('opens and closes the phone menu', () => {
+    render(<App />);
+    const open = screen.getByRole('button', { name: 'Menu' });
+    expect(open).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(open);
+    const menu = screen.getByRole('dialog', { name: 'Menu' });
+    expect(within(menu).getByRole('link', { name: 'Say hello' })).toHaveAttribute('href', '#contact');
+    expect(within(menu).getByRole('button', { name: 'Close' })).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument();
+    fireEvent.click(open);
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('link', { name: 'Projects' }));
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument();
   });
 
   it("links each project's public pages and shows every one of its screens", () => {

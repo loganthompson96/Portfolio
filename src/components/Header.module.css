@@ -1,64 +1,131 @@
-/* Sits over the top of the hero rather than pushing it down. */
-.header {
-  position: absolute;
+/*
+ * Fixed over the page. At the top it's see-through over the hero; once you scroll it fills with the
+ * colour of the section beneath it (--under, set from script) above a heavy black line.
+ */
+.bar {
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 4;
+  z-index: 20;
+  border-bottom: 3px solid transparent;
+  transition: background-color 0.45s, border-color 0.25s;
+}
+
+.scrolled {
+  background: var(--under);
+  border-bottom-color: var(--ink);
+}
+
+.inner {
   box-sizing: border-box;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 24px 40px;
+  padding: 20px 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.header a {
-  text-decoration: none;
-}
-
-.name {
-  font-weight: 800;
-  font-size: 18px;
 }
 
 .nav {
   display: flex;
-  gap: 28px;
+  gap: 26px;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.hello {
-  background: var(--ink);
+.nav a {
+  padding: 6px 10px;
+  margin: -6px -10px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* The section you're reading is tagged. */
+.nav a.on {
+  background: var(--sand);
+  box-shadow: 0 0 0 2px var(--ink);
+  text-decoration: none;
+}
+
+/* Over the dark Projects section the links turn white and the tag coral. */
+.scrolled.dark .nav {
   color: var(--paper);
-  padding: 12px 22px;
-  border-radius: 999px;
+}
+
+.scrolled.dark .nav a.on {
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* Over sand, a sand tag would vanish. */
+.scrolled.sandy .nav a.on {
+  background: var(--paper);
+}
+
+.menuButton {
+  display: none;
+}
+
+/* Phone menu: a full screen of big stickers. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px 20px 40px;
+  background: var(--seafoam);
+}
+
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 44px 0 0 8px;
 }
 
 @media (max-width: 820px) {
-  .header {
-    flex-wrap: wrap;
-    gap: 14px 16px;
-    padding: 20px 24px 0;
+  .inner {
+    padding: 16px 20px;
   }
 
-  /* Its own row under the name, scrolling sideways if it doesn't fit. */
-  .nav {
-    order: 3;
-    flex: 1 1 100%;
-    gap: 22px;
-    margin: 0 -24px;
-    padding: 4px 24px 8px;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
+  .inner > a,
+  .menuButton,
+  .menuTop > * {
     font-size: 15px;
+    padding: 10px 14px;
   }
 
-  .nav::-webkit-scrollbar {
+  .nav,
+  .hello {
     display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
   }
 }
