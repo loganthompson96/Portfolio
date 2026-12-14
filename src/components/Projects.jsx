@@ -23,7 +23,11 @@ export default function Projects() {
     const count = projects.length;
 
     const sync = () => {
-      if (narrow?.matches) return;
+      // A phone shows every project at once, so none is the current one.
+      if (narrow?.matches) {
+        setActive(-1);
+        return;
+      }
       const r = section.getBoundingClientRect();
       const progress = showcaseProgress(r.top, r.height, window.innerHeight);
       const current = activeProject(progress, count);
@@ -45,12 +49,27 @@ export default function Projects() {
     };
   }, []);
 
-  // A keyboard user tabbing to a project's link is scrolled to that project, so the link is on screen.
-  const showProject = (i) => {
-    if (window.matchMedia?.(NARROW).matches || i === active) return;
+  const articlesRef = useRef([]);
+
+  /**
+   * Scroll to project i. On a wide screen that means the point in the pinned showcase where
+   * its screenshot has fully risen; on a phone, the project itself in the list.
+   */
+  const goTo = (i, smooth) => {
+    const behavior = smooth && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+    if (window.matchMedia?.(NARROW).matches) {
+      articlesRef.current[i]?.scrollIntoView({ behavior, block: 'start' });
+      return;
+    }
     const section = sectionRef.current;
     const travel = section.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: section.offsetTop + progressFor(i, projects.length) * travel + 1 });
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + progressFor(i, projects.length) * travel + 1, behavior });
+  };
+
+  // A keyboard user tabbing to a project's link is taken to that project, so the link is on screen.
+  const onDescriptionFocus = (i) => {
+    if (!window.matchMedia?.(NARROW).matches && i !== active) goTo(i, false);
   };
 
   return (
@@ -67,19 +86,31 @@ export default function Projects() {
           <h2 id="projects-title" className={`${styles.title} display`}>
             Projects
           </h2>
-          <ol className={styles.names} aria-hidden="true">
-            {projects.map((project, i) => (
-              <li key={project.name} className={`display ${i === active ? styles.on : ''}`}>
-                {project.name}
-              </li>
-            ))}
-          </ol>
+          <nav aria-label="Jump to a project">
+            <ol className={styles.names}>
+              {projects.map((project, i) => (
+                <li key={project.name}>
+                  <button
+                    type="button"
+                    className={`${styles.jump} ${i === active ? styles.on : ''}`}
+                    aria-current={i === active ? 'true' : undefined}
+                    onClick={() => goTo(i, true)}
+                  >
+                    {project.name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <div className={styles.descriptions}>
             {projects.map((project, i) => (
               <article
                 key={project.name}
+                ref={(el) => {
+                  articlesRef.current[i] = el;
+                }}
                 className={`${styles.description} ${i === active ? styles.on : ''}`}
-                onFocus={() => showProject(i)}
+                onFocus={() => onDescriptionFocus(i)}
               >
                 <h3 className={`${styles.name} display`}>{project.name}</h3>
                 <p className={styles.kind}>{project.kind}</p>

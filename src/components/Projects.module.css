@@ -29,7 +29,20 @@
   padding: 0;
 }
 
-.names li {
+/* Each name is a button that scrolls to its project. */
+.jump {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font);
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
   font-size: clamp(44px, 5.2vw, 88px);
   line-height: 0.95;
   color: transparent;
@@ -37,7 +50,18 @@
   transition: color 0.35s, transform 0.35s, -webkit-text-stroke-color 0.35s;
 }
 
-.names li.on {
+.jump:hover {
+  -webkit-text-stroke-color: var(--paper);
+  transform: translateX(8px);
+}
+
+.jump:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.jump.on {
   color: var(--coral);
   -webkit-text-stroke-color: var(--coral);
   transform: translateX(18px);
@@ -150,9 +174,39 @@
     padding: 96px 24px 64px;
   }
 
-  .names,
   .stage {
     display: none;
+  }
+
+  /* On a phone the names become a row of small buttons under the heading. */
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+  }
+
+  .jump,
+  .jump.on,
+  .jump:hover {
+    font-family: var(--font);
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--ocean);
+    -webkit-text-stroke: 0;
+    background: var(--sand);
+    padding: 10px 16px;
+    border-radius: 999px;
+    transform: none;
+  }
+
+  /* A little room above a project when a button jumps to it. */
+  .description {
+    scroll-margin-top: 24px;
   }
 
   .descriptions {
