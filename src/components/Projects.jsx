@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, sectionColors } from '../content.js';
-import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip } from '../lib/showcase.js';
+import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
 import styles from './Projects.module.css';
 
 /** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
@@ -8,13 +8,17 @@ const NARROW = '(max-width: 820px), (max-height: 600px)';
 
 /**
  * A pinned showcase: the section holds still for one screen-height per project.
- * Project names on the left light up in turn, and each screenshot rises over the last
- * behind a wavy edge, like the waves between sections.
+ * Project names on the left light up in turn, and each project's panel rises over the last
+ * behind a wavy edge. In each panel one big screen plays through the app's screens; the bar
+ * under the current thumbnail times it, so hovering pauses both. Clicking a thumbnail shows it.
  */
 export default function Projects() {
   const sectionRef = useRef(null);
   const layersRef = useRef([]);
+  const articlesRef = useRef([]);
   const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [shown, setShown] = useState(() => projects.map(() => 0));
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -29,6 +33,7 @@ export default function Projects() {
         return;
       }
       const r = section.getBoundingClientRect();
+      setInView(r.top < window.innerHeight && r.bottom > 0);
       const progress = showcaseProgress(r.top, r.height, window.innerHeight);
       const current = activeProject(progress, count);
       setActive(current);
@@ -36,7 +41,6 @@ export default function Projects() {
         if (!layer || i === 0) return;
         const rise = still ? (i <= current ? 1 : 0) : screenshotRise(progress, i, count);
         layer.style.clipPath = waveClip(rise, progress * count * 6);
-        layer.firstChild.style.transform = `translate(-50%, -50%) translateY(${(1 - rise) * 80}px)`;
       });
     };
 
@@ -49,11 +53,12 @@ export default function Projects() {
     };
   }, []);
 
-  const articlesRef = useRef([]);
+  const showScreen = (project, k) =>
+    setShown((current) => current.map((v, i) => (i === project ? wrapScreen(k, projects[project].screens.length) : v)));
 
   /**
    * Scroll to project i. On a wide screen that means the point in the pinned showcase where
-   * its screenshot has fully risen; on a phone, the project itself in the list.
+   * its panel has fully risen; on a phone, the project itself in the list.
    */
   const goTo = (i, smooth) => {
     const behavior = smooth && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
@@ -124,27 +129,55 @@ export default function Projects() {
                     ))}
                   </div>
                 )}
-                <img
-                  className={`${styles.listShot} ${styles[project.shape]}`}
-                  src={project.image}
-                  alt={project.imageAlt}
-                  loading="lazy"
-                />
+                {/* On a phone: every screen in a row you swipe sideways. */}
+                <div className={styles.gallery}>
+                  {project.screens.map((screen) => (
+                    <figure key={screen.label}>
+                      <img className={styles[project.shape]} src={screen.image} alt={screen.alt} loading="lazy" />
+                      <figcaption>{screen.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
         </div>
-        <div className={styles.stage} aria-hidden="true">
+        <div className={styles.stage}>
           {projects.map((project, i) => (
             <div
               key={project.name}
               ref={(el) => {
                 layersRef.current[i] = el;
               }}
-              className={styles.layer}
+              className={`${styles.layer} ${i === active && inView ? styles.live : ''}`}
               style={{ background: project.color, clipPath: i === 0 ? undefined : 'inset(100% 0 0 0)' }}
+              inert={i !== active}
             >
-              <img className={`${styles.shot} ${styles[project.shape]}`} src={project.image} alt="" />
+              <div className={styles.main}>
+                {project.screens.map((screen, k) => (
+                  <img
+                    key={screen.label}
+                    className={`${styles.shot} ${styles[project.shape]} ${k === shown[i] ? styles.on : ''}`}
+                    src={screen.image}
+                    alt={k === shown[i] ? screen.alt : ''}
+                  />
+                ))}
+              </div>
+              <div className={styles.strip} role="group" aria-label={`${project.name} screens`}>
+                {project.screens.map((screen, k) => (
+                  <button
+                    key={screen.label}
+                    type="button"
+                    className={`${styles.thumb} ${k === shown[i] ? styles.on : ''}`}
+                    aria-current={k === shown[i] ? 'true' : undefined}
+                    onClick={() => showScreen(i, k)}
+                  >
+                    <img className={styles[project.shape]} src={screen.image} alt="" loading="lazy" />
+                    <span>{screen.label}</span>
+                    {k === shown[i] && <span className={styles.timer} aria-hidden="true" onAnimationEnd={() => showScreen(i, k + 1)} />}
+                  </button>
+                ))}
+              </div>
             </div>
           ))}
         </div>

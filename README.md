@@ -1,6 +1,6 @@
 # Portfolio
 
-My portfolio site. Each section has its own sea colour and rolls in over the last on a wave, over flowing lines that ripple where the mouse is. It opens with a falling-letters headline and a cut-out photo, and the projects section holds still while each screenshot rises in behind a wavy edge.
+My portfolio site. Each section has its own sea colour and rolls in over the last on a wave, over flowing lines that ripple where the mouse is. It opens with a falling-letters headline and a cut-out photo, and the projects section holds still while each project rises in behind a wavy edge, playing through its screens with a filmstrip you can click.
 
 **Stack:** React 19 (Vite), plain CSS modules, the Archivo font (self-hosted). No server and no database: it builds to static files and is hosted on GitHub Pages for free.
 
@@ -23,7 +23,7 @@ npm run dev     # http://localhost:5173
 Every word on the page is in [`src/content.js`](src/content.js). Text in **[square brackets]** is a placeholder: fill those in before you deploy.
 
 - **WinCo:** a sentence on what you build there, and two or three points.
-- **Projects:** add public pages to a project's `links` list (`{ label, href }`), such as a repo or App Store page. FinanceTracker and PokerTracker have none yet because their repos are private: make a repo public first, or visitors get GitHub's 404. To change a screenshot, replace the file in `src/assets/`; `shape` is `'phone'` or `'wide'`. The FinanceTracker and PokerTracker screenshots show made-up demo data, not real accounts or players.
+- **Projects:** add public pages to a project's `links` list (`{ label, href }`), such as a repo or App Store page. FinanceTracker and PokerTracker have none yet because their repos are private: make a repo public first, or visitors get GitHub's 404. Each project's `screens` list sets the screenshots it plays through, in order, each with the `label` shown under its thumbnail and `alt` text describing it. To change one, replace its file in `src/assets/`; `shape` is `'phone'` or `'wide'`. The FinanceTracker and PokerTracker screenshots show made-up demo data, not real accounts or players.
 - **Resume:** the site serves [`public/Logan-Thompson-Resume.pdf`](public/Logan-Thompson-Resume.pdf). Replace that file to update it. It's public once deployed, phone number included.
 
 Each section's colour is in `sectionColors` in [`src/content.js`](src/content.js); the background lines turn white over dark colours and black over light ones by themselves. Other colours are CSS variables at the top of [`src/global.css`](src/global.css). The photo is [`src/assets/portrait.png`](src/assets/portrait.png), a cut-out with a transparent background.

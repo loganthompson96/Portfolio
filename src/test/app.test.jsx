@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from '../App.jsx';
 import { jobs, person, projects, sectionColors } from '../content.js';
@@ -37,14 +37,25 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'Download the PDF' })).toHaveAttribute('download');
   });
 
-  it("links each project's public pages and shows its screenshot", () => {
+  it("links each project's public pages and shows every one of its screens", () => {
     render(<App />);
     for (const project of projects) {
       for (const link of project.links) {
         expect(screen.getByRole('link', { name: `${project.name}: ${link.label}` })).toHaveAttribute('href', link.href);
       }
-      expect(screen.getByAltText(project.imageAlt)).toBeInTheDocument();
+      expect(project.screens.length).toBeGreaterThan(1);
+      for (const shot of project.screens) expect(screen.getAllByAltText(shot.alt).length).toBeGreaterThan(0);
     }
+  });
+
+  it('shows a screen when its thumbnail is clicked', () => {
+    render(<App />);
+    const [drivewise] = projects;
+    const strip = screen.getByRole('group', { name: `${drivewise.name} screens` });
+    const second = drivewise.screens[1];
+    fireEvent.click(within(strip).getByRole('button', { name: second.label }));
+    expect(within(strip).getByRole('button', { name: second.label })).toHaveAttribute('aria-current', 'true');
+    expect(within(strip).getByRole('button', { name: drivewise.screens[0].label })).not.toHaveAttribute('aria-current');
   });
 
   it('draws a store for WinCo and a car for American Credit Acceptance', () => {

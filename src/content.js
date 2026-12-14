@@ -2,9 +2,19 @@
  * Everything the page says. Edit here; the components only lay it out.
  * Text in [square brackets] is a placeholder to fill in before you deploy.
  */
+import athenaBook from './assets/athena-book.jpg';
+import athenaInsights from './assets/athena-insights.jpg';
+import athenaSearch from './assets/athena-search.jpg';
 import athena from './assets/athena.jpg';
+import drivewiseForecast from './assets/drivewise-forecast.jpg';
+import drivewiseLog from './assets/drivewise-log.jpg';
 import drivewise from './assets/drivewise.jpg';
+import financetrackerDebts from './assets/financetracker-debts.jpg';
+import financetrackerInvestments from './assets/financetracker-investments.jpg';
+import financetrackerTransactions from './assets/financetracker-transactions.jpg';
 import financetracker from './assets/financetracker.jpg';
+import pokertrackerNights from './assets/pokertracker-nights.jpg';
+import pokertrackerStandings from './assets/pokertracker-standings.jpg';
 import pokertracker from './assets/pokertracker.jpg';
 
 export const person = {
@@ -66,11 +76,12 @@ export const education = {
 };
 
 /*
- * shape: 'phone' for a tall screenshot, 'wide' for a browser one.
- * color: the panel behind the screenshot.
+ * screens: the app's screens, first one shown first. label names it under its thumbnail.
+ * shape: 'phone' for tall screenshots, 'wide' for browser ones.
+ * color: the panel behind the screenshots.
  * links: public pages for the project, such as its repo or App Store page. Leave a
  * private repo out: visitors would only see GitHub's 404.
- * The FinanceTracker and PokerTracker screenshots use made-up demo data.
+ * The FinanceTracker and PokerTracker screenshots use made-up demo data. The Athena ones are its App Store screenshots.
  */
 export const projects = [
   {
@@ -78,8 +89,11 @@ export const projects = [
     kind: 'iOS app built with Swift, SwiftUI and MapKit',
     description:
       'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
-    image: drivewise,
-    imageAlt: 'DriveWise demand map of Boise, with the selected zone showing $29 to $38 an hour',
+    screens: [
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map of Boise, with the selected zone showing $29 to $38 an hour' },
+      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: the best move right now and today's earnings by time of day" },
+      { label: 'Log earnings', image: drivewiseLog, alt: 'DriveWise form for logging the hours and earnings of a shift' },
+    ],
     shape: 'phone',
     links: [],
     color: '#CDEFEA',
@@ -89,8 +103,12 @@ export const projects = [
     kind: 'Full-stack web app built with .NET 10, React 19 and PostgreSQL',
     description:
       'A private dashboard that brings bank, brokerage, crypto and loan accounts into one view. Data stays encrypted behind a master password, and a built-in MCP server lets Claude answer questions about spending and net worth.',
-    image: financetracker,
-    imageAlt: 'FinanceTracker dashboard with net worth, where the money sits, and upcoming payments (demo data)',
+    screens: [
+      { label: 'Dashboard', image: financetracker, alt: 'FinanceTracker dashboard with net worth, where the money sits, and upcoming payments (demo data)' },
+      { label: 'Transactions', image: financetrackerTransactions, alt: 'FinanceTracker transactions, with search and filters by account and category (demo data)' },
+      { label: 'Debts', image: financetrackerDebts, alt: 'FinanceTracker debts, showing where an extra dollar saves the most interest (demo data)' },
+      { label: 'Investments', image: financetrackerInvestments, alt: 'FinanceTracker investments, with value by account (demo data)' },
+    ],
     shape: 'wide',
     links: [],
     color: '#FFD7B5',
@@ -100,8 +118,11 @@ export const projects = [
     kind: 'Full-stack web app built with React, Node, Express and PostgreSQL',
     description:
       'Season standings for a recurring home game. Players log their own results, admins close each night only once it balances to zero, and access is by invitation.',
-    image: pokertracker,
-    imageAlt: "PokerTracker's Tonight page, with a player's result shown on a playing card (demo data)",
+    screens: [
+      { label: 'Tonight', image: pokertracker, alt: "PokerTracker's Tonight page, with a player's result shown on a playing card (demo data)" },
+      { label: 'Standings', image: pokertrackerStandings, alt: "PokerTracker season standings, with each player's nights, average and total (demo data)" },
+      { label: 'Nights', image: pokertrackerNights, alt: 'PokerTracker list of past nights and tournaments (demo data)' },
+    ],
     shape: 'wide',
     links: [],
     color: '#FF8C69',
@@ -110,8 +131,12 @@ export const projects = [
     name: 'Athena',
     kind: 'iOS app on the App Store, built with Swift, SwiftUI and Firebase',
     description: 'A reading tracker with Google Books search, annotations and reading streaks, synced across devices.',
-    image: athena,
-    imageAlt: "Athena's library, showing three books in progress",
+    screens: [
+      { label: 'Library', image: athena, alt: "Athena's library, showing three books in progress" },
+      { label: 'Book details', image: athenaBook, alt: 'Athena book details, with reading progress at 29%' },
+      { label: 'Insights', image: athenaInsights, alt: 'Athena insights: books read, pages turned and categories explored' },
+      { label: 'Search', image: athenaSearch, alt: 'Athena search results from Google Books' },
+    ],
     shape: 'phone',
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/athena-book-tracker/id1517924291' },

@@ -27,6 +27,11 @@ export function progressFor(i, count) {
   return i / count;
 }
 
+/** Screen k of n, wrapping round at either end, so "next" after the last is the first. */
+export function wrapScreen(k, n) {
+  return ((k % n) + n) % n;
+}
+
 /** A CSS clip-path that uncovers a layer from the bottom up behind a wavy edge. */
 export function waveClip(rise, phase) {
   const top = (1 - rise) * 104;

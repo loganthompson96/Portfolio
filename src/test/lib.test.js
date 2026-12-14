@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { inkFor, riseProgress, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
-import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip } from '../lib/showcase.js';
+import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
 
 describe('section waves', () => {
   it('is flat when a section has just appeared and once it reaches the top', () => {
@@ -57,6 +57,12 @@ describe('projects showcase', () => {
     expect(screenshotRise(0, 0, 4)).toBe(1);
     expect(screenshotRise(0, 1, 4)).toBe(0);
     for (let i = 1; i < 4; i++) expect(screenshotRise(progressFor(i, 4), i, 4)).toBe(1);
+  });
+
+  it('wraps from the last screen to the first and back', () => {
+    expect(wrapScreen(3, 3)).toBe(0);
+    expect(wrapScreen(-1, 3)).toBe(2);
+    expect(wrapScreen(1, 3)).toBe(1);
   });
 
   it('hides a layer completely before it rises', () => {
