@@ -41,7 +41,7 @@ export const sectionColors = {
 };
 
 /*
- * location: shown beside the role. summary: who you built for. stack: technology tags.
+ * location: shown beside the role. note: a sticker shown while a job has no numbers or technologies yet. summary: who you built for. stack: technology tags.
  * impact: the headline numbers, value big and label small. points: the rest of the work, briefly.
  * Leave a list empty to hide it.
  */
@@ -51,6 +51,7 @@ export const jobs = [
     role: 'Software Engineer',
     location: 'Boise, Idaho',
     dates: 'Jun 2026 to now',
+    note: 'Just started: more soon',
     summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
     stack: [],
     impact: [],
@@ -73,7 +74,6 @@ export const jobs = [
       'Architected cloud applications on .NET, Angular and AWS, built to scale and deploy reliably',
       'Built and maintained the Bamboo CI/CD pipelines, with SonarQube and JFrog Xray checking code quality and security before every release',
     ],
-    longName: true,
   },
 ];
 
