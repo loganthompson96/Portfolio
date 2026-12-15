@@ -52,18 +52,16 @@
   line-height: 1.5;
 }
 
-.name,
-.nameLong {
+.name {
   margin: 0;
   line-height: 0.9;
+  /* A clear step below the section title, so the two don't compete. */
+  font-size: clamp(36px, 3.6vw, 54px);
 }
 
-.name {
-  font-size: clamp(48px, 5vw, 76px);
-}
-
-.nameLong {
-  font-size: clamp(40px, 4.4vw, 68px);
+/* Shown in place of a job's details until they're written. */
+.note {
+  margin: 26px 0 0 6px;
 }
 
 /* Role, team and location on one line, with a slash between. */

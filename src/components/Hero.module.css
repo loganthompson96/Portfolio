@@ -111,16 +111,16 @@
     transform: none;
     animation: none !important;
     height: auto;
-    width: min(84%, 400px);
+    width: min(62%, 300px);
     align-self: center;
-    margin-top: 4vw;
+    margin-top: 2vw;
   }
 
   .cta {
     position: static;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 24px 22px;
-    margin: 32px 0 44px 8px;
+    gap: 20px 18px;
+    margin: 24px 0 44px 8px;
   }
 }
