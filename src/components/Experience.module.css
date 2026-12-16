@@ -16,9 +16,8 @@
 }
 
 /*
- * Each job is one big sticker card, cut out like the links: white edge, hard black shadow.
- * Inside: the name and role line, then two balanced columns, who it was for and what I did
- * on the left, the numbers and technologies on the right.
+ * Each job sits on the page with a line above it: the name and role line, then two balanced
+ * columns, who it was for and what I did on the left, the numbers and technologies on the right.
  */
 .job {
   display: grid;
@@ -26,15 +25,9 @@
   grid-template-areas:
     'head head'
     'main side';
-  gap: 28px 56px;
-  padding: 40px 44px 44px;
-  border-radius: 28px;
-  background: var(--paper);
-  box-shadow: 0 0 0 6px var(--paper), -14px 14px 0 6px var(--ink);
-}
-
-.job + .job {
-  margin-top: 64px;
+  gap: 28px 64px;
+  padding: 40px 0 48px;
+  border-top: 2px solid var(--ink);
 }
 
 .head {
@@ -148,8 +141,9 @@
   rotate: -1.2deg;
 }
 
+/* Seafoam, not teal, which would vanish on the teal page. */
 .impact li:nth-child(3n + 2) {
-  background: var(--teal);
+  background: var(--seafoam);
   rotate: 1.4deg;
 }
 
@@ -211,20 +205,11 @@
     padding: 96px 24px 64px;
   }
 
-  /* On a phone a card would only squeeze the text, so each job sits on the page, with a line between. */
   .job {
     grid-template-columns: 1fr;
     grid-template-areas: 'head' 'main' 'side';
     gap: 20px;
     padding: 36px 0 44px;
-    border-top: 2px solid var(--ink);
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-
-  .job + .job {
-    margin-top: 0;
   }
 
   .summary {
@@ -254,9 +239,7 @@
     rotate: -1deg;
   }
 
-  /* Teal would vanish on the teal page, so the middle sticker is the lighter seafoam here. */
   .impact li:nth-child(3n + 2) {
-    background: var(--seafoam);
     rotate: 1deg;
   }
 
