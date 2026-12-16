@@ -21,6 +21,8 @@ import pokertracker from './assets/pokertracker.jpg';
 export const person = {
   name: 'Logan Thompson',
   headline: ['Software', 'Engineer'],
+  // One line under the headline: who you are and what you build.
+  intro: 'Full-stack engineer specializing in C# / .NET, Angular, React, SQL, AWS and Swift.',
   email: 'loganthompson96@gmail.com',
   github: 'https://github.com/loganthompson96',
   linkedin: 'https://www.linkedin.com/in/loganthompson96/',
@@ -49,7 +51,6 @@ export const jobs = [
   {
     company: 'WinCo Foods',
     role: 'Software Engineer',
-    location: 'Boise, Idaho',
     dates: 'Jun 2026 – Present',
     note: 'Just started: more soon',
     summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
@@ -60,7 +61,6 @@ export const jobs = [
   {
     company: 'American Credit Acceptance',
     role: 'Software Engineer',
-    location: 'Boise, Idaho',
     dates: 'Nov 2022 – Jun 2026',
     summary:
       'Built full-stack web apps for the servicing side of an auto lender: the tools the business uses to manage loans after they are made, from vehicle recovery to valuations and reporting.',
@@ -101,7 +101,7 @@ export const projects = [
     description:
       'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
     screens: [
-      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map of Boise, with Boise Towne Square selected: high demand for DoorDash and the live signals behind it' },
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map with a shopping mall selected: high demand for DoorDash and the live signals behind it' },
       { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now and today's best window" },
       { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
       { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
