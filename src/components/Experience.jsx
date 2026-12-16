@@ -20,7 +20,7 @@ export default function Experience() {
             return (
               <article key={job.company} className={styles.job}>
                 <header className={styles.head}>
-                  <h3 className={`${styles.name} display outlined`}>{job.company}</h3>
+                  <h3 className={`${styles.name} display`}>{job.company}</h3>
                   <p className={styles.role}>
                     {[job.role, job.location, job.dates].filter(Boolean).map((part, i) => (
                       <span key={part} className={i === 0 ? styles.title3 : styles.meta}>

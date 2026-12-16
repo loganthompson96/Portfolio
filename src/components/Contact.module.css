@@ -14,8 +14,6 @@
   margin: 0 0 44px;
   font-size: clamp(56px, 14vw, 210px);
   line-height: 0.82;
-  --line: clamp(2px, 0.25vw, 3px);
-  --drop: clamp(4px, 0.55vw, 7px);
 }
 
 .cards {

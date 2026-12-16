@@ -17,7 +17,7 @@ export default function Contact() {
   return (
     <footer id="contact" className={styles.contact} data-bg={sectionColors.contact}>
       <div className={`${styles.body} lift`} data-rise>
-        <h2 className={`${styles.title} display outlined`}>Say hello</h2>
+        <h2 className={`${styles.title} display`}>Say hello</h2>
         <div className={styles.cards}>
           {CARDS.map(({ href, label, value, icon, color, tilt, external }) => (
             <a
