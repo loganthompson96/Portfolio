@@ -14,8 +14,8 @@ export default function Experience() {
         </h2>
         <div>
           {jobs.map((job) => {
-            const summary = filled(job.summary) ? job.summary : '';
-            const points = job.points.filter(filled);
+            // Who the work was for comes first, as a point like the rest.
+            const points = [job.summary, ...job.points].filter(filled);
             const hasSide = job.impact.length > 0 || job.stack.length > 0;
             return (
               <article key={job.company} className={styles.job}>
@@ -34,16 +34,13 @@ export default function Experience() {
                     </p>
                   )}
                 </header>
-                {(summary || points.length > 0) && (
+                {points.length > 0 && (
                   <div className={styles.main}>
-                    {summary && <p className={styles.summary}>{summary}</p>}
-                    {points.length > 0 && (
-                      <ul className={styles.points}>
-                        {points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    )}
+                    <ul className={styles.points}>
+                      {points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
                 <div className={styles.side}>
