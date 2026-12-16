@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inkFor, riseProgress, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
+import { WAVE_REACH, inkFor, riseProgress, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
 import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
 
 describe('section waves', () => {
@@ -11,6 +11,15 @@ describe('section waves', () => {
 
   it('swells most halfway up the screen', () => {
     expect(waveSwell(400, 800)).toBeCloseTo(1);
+  });
+
+  it('never reaches past the padding around a section edge, so it covers no text', () => {
+    for (let x = 0; x <= 2000; x += 7) {
+      for (const t of [0, 1234, 98765]) {
+        const offset = waveEdgeY(x, 400, 800, t) - 400;
+        expect(Math.abs(offset)).toBeLessThanOrEqual(WAVE_REACH);
+      }
+    }
   });
 });
 

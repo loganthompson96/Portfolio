@@ -13,10 +13,19 @@ export function waveSwell(top, viewportHeight) {
   return Math.sin(Math.PI * clamp01(1 - top / viewportHeight));
 }
 
+/**
+ * How far the wave may reach either side of a section's top edge. It paints the new section's colour,
+ * so it must stay inside the blank padding between two sections: reach further up and it covers the
+ * end of the section above (its text vanishes when the colours match), further down and it hides the
+ * start of this one. Every section keeps at least 44px of padding at its top and bottom.
+ */
+export const WAVE_REACH = 44;
+
 /** The height, at x, of the wave a section rolls in on while its top is at `top`. */
 export function waveEdgeY(x, top, viewportHeight, t) {
   const bump = waveSwell(top, viewportHeight);
-  return top + (Math.sin(x * 0.006 + t * 0.002) * 60 + Math.sin(x * 0.017 - t * 0.003) * 22 - 80) * bump;
+  const wave = Math.sin(x * 0.006 + t * 0.002) * 0.72 + Math.sin(x * 0.017 - t * 0.003) * 0.28;
+  return top + wave * WAVE_REACH * bump;
 }
 
 /** How strongly the pointer stirs a line at (x, y): 1 right under it, fading out about 250px away. */

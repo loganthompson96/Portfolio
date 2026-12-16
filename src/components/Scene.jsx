@@ -43,6 +43,9 @@ export default function Scene() {
     };
 
     const draw = (t) => {
+      // Phones can settle on their final viewport without a resize event (the page loads zoomed out,
+      // then snaps to the screen width), which would leave the drawing stretched and every wave too high.
+      if (canvas.clientWidth !== width || canvas.clientHeight !== height) resize();
       const tops = sections.map((s) => s.getBoundingClientRect().top);
       let current = 0;
       tops.forEach((top, k) => {
