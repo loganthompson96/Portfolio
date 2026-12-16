@@ -89,6 +89,16 @@
   font-weight: 600;
 }
 
+/* Who the work was for: a bold lead above the point stickers, with no box of its own. */
+.summary {
+  margin: 0 0 26px;
+  max-width: 60ch;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 /*
  * What I did, each point on its own white sticker, like the numbers beside it,
  * with an arrow badge in the same colours as theirs.
@@ -179,6 +189,16 @@
   text-shadow: -4px 4px 0 var(--ink);
 }
 
+/* Smaller, solid black and raised to the top of the digits. */
+.currency {
+  margin-right: 0.04em;
+  color: var(--ink);
+  font-size: 0.56em;
+  vertical-align: 0.62em;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
 .label {
   font-size: 14px;
   font-weight: 600;
@@ -232,6 +252,10 @@
     grid-template-areas: 'head' 'main' 'side';
     gap: 20px;
     padding: 36px 0 44px;
+  }
+
+  .summary {
+    font-size: 19px;
   }
 
   .role {

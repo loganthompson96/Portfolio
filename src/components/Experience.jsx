@@ -14,8 +14,8 @@ export default function Experience() {
         </h2>
         <div>
           {jobs.map((job) => {
-            // Who the work was for comes first, as a point like the rest.
-            const points = [job.summary, ...job.points].filter(filled);
+            const summary = filled(job.summary) ? job.summary : '';
+            const points = job.points.filter(filled);
             const hasSide = job.impact.length > 0 || job.stack.length > 0;
             return (
               <article key={job.company} className={styles.job}>
@@ -34,13 +34,16 @@ export default function Experience() {
                     </p>
                   )}
                 </header>
-                {points.length > 0 && (
+                {(summary || points.length > 0) && (
                   <div className={styles.main}>
-                    <ul className={styles.points}>
-                      {points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
+                    {summary && <p className={styles.summary}>{summary}</p>}
+                    {points.length > 0 && (
+                      <ul className={styles.points}>
+                        {points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
                 <div className={styles.side}>
@@ -48,7 +51,17 @@ export default function Experience() {
                     <ul className={styles.impact} aria-label="Impact">
                       {job.impact.map((item) => (
                         <li key={item.value}>
-                          <span className={`${styles.value} display`}>{item.value}</span> <span className={styles.label}>{item.label}</span>
+                          <span className={`${styles.value} display`}>
+                            {/* A leading $ is drawn smaller and solid, so the outline doesn't clog it. */}
+                            {item.value.startsWith('$') ? (
+                              <>
+                                <span className={styles.currency}>$</span>
+                                {item.value.slice(1)}
+                              </>
+                            ) : (
+                              item.value
+                            )}
+                          </span> <span className={styles.label}>{item.label}</span>
                         </li>
                       ))}
                     </ul>
