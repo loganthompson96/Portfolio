@@ -189,14 +189,20 @@
   text-shadow: -4px 4px 0 var(--ink);
 }
 
-/* Smaller, solid black and raised to the top of the digits. */
+/*
+ * White like the digits, but smaller, raised, and in the wider bold face so its thin middle stroke
+ * stays open. The outline is painted under the fill, so it edges the $ instead of eating into it.
+ */
 .currency {
-  margin-right: 0.04em;
-  color: var(--ink);
-  font-size: 0.56em;
-  vertical-align: 0.62em;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
+  margin-right: 0.06em;
+  color: var(--paper);
+  font-stretch: 100%;
+  font-weight: 800;
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: -3px 3px 0 var(--ink);
 }
 
 .label {
