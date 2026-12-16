@@ -362,6 +362,8 @@
     gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* Snap screens to the page's 24px edge, in line with the text, not to the screen edge. */
+    scroll-padding-inline: 24px;
     margin: 20px -24px 0;
     padding: 6px 24px 10px;
     scrollbar-width: none;
