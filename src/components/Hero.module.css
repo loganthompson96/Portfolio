@@ -116,11 +116,10 @@
     margin-top: 2vw;
   }
 
+  /* One link per line, as on desktop. */
   .cta {
     position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 20px 18px;
+    gap: 20px;
     margin: 24px 0 44px 8px;
   }
 }
