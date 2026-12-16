@@ -51,8 +51,9 @@ export default function Hero() {
           </span>
         ))}
       </h1>
-      <p className={styles.intro}>{person.intro}</p>
       <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" />
+      {/* After the photo, so on a phone the card can tuck over its bottom edge. */}
+      <p className={styles.intro}>{person.intro}</p>
       <nav className={styles.cta} aria-label="Quick links">
         {QUICK.map(({ href, label, icon, color, tilt, external }) => (
           <a

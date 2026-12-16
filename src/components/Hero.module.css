@@ -130,16 +130,22 @@
     transform: none;
     animation: none !important;
     height: auto;
-    width: min(62%, 300px);
+    width: min(67%, 300px);
     align-self: center;
-    margin-top: 2vw;
+    margin-top: 20px;
   }
 
+  /* A narrower card tucked over the bottom of the photo, like a sticker on it. */
   .intro {
-    position: static;
-    width: auto;
-    margin: 20px 4px 4px 10px;
-    font-size: 17px;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: center;
+    width: min(300px, 88%);
+    margin: -56px 0 0;
+    rotate: -2deg;
+    font-size: 16px;
+    text-align: center;
   }
 
   /* One link per line, as on desktop. */
