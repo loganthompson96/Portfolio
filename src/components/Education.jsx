@@ -13,7 +13,7 @@ export default function Education() {
           <ul className={styles.schools}>
             {education.map(({ school, study, dates }) => (
               <li key={school}>
-                <h3 className={`${styles.school} display`}>{school}</h3>
+                <h3 className={`${styles.school} display outlined`}>{school}</h3>
                 <p className={styles.study}>
                   <span className={styles.field}>{study}</span>
                   <span>{dates}</span>

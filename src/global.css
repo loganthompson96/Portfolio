@@ -44,6 +44,14 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
+/* White letters with a black outline and a hard shadow, like the stickers. --line and --drop set the outline and shadow. */
+.outlined {
+  color: var(--paper);
+  -webkit-text-stroke: var(--line, 2px) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: calc(-1 * var(--drop, 4px)) var(--drop, 4px) 0 var(--ink);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

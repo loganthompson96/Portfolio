@@ -46,6 +46,7 @@
   display: flex;
   flex-wrap: wrap;
   margin: 0;
+  color: var(--ocean);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
