@@ -16,6 +16,7 @@ export default function Projects() {
   const sectionRef = useRef(null);
   const layersRef = useRef([]);
   const articlesRef = useRef([]);
+  const galleriesRef = useRef([]);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [shown, setShown] = useState(() => projects.map(() => 0));
@@ -51,6 +52,54 @@ export default function Projects() {
       window.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
     };
+  }, []);
+
+  /*
+   * Safety net for the phone rows of screens: Safari can snap a row to a later screen while its
+   * images load. Until the reader swipes a row sideways, put it back on the first screen as each
+   * image comes in.
+   */
+  useEffect(() => {
+    const cleanups = galleriesRef.current.filter(Boolean).map((gallery) => {
+      let touching = false;
+      let swiped = false;
+      const down = () => {
+        touching = true;
+      };
+      const up = () => {
+        touching = false;
+      };
+      const scrolled = () => {
+        if (touching) swiped = true;
+      };
+      const wheel = (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) swiped = true;
+      };
+      const key = () => {
+        swiped = true;
+      };
+      const reset = () => {
+        if (!swiped && gallery.scrollLeft !== 0) gallery.scrollLeft = 0;
+      };
+      const on = [
+        ['touchstart', down],
+        ['touchend', up],
+        ['touchcancel', up],
+        ['pointerdown', down],
+        ['pointerup', up],
+        ['scroll', scrolled],
+        ['wheel', wheel],
+        ['keydown', key],
+      ];
+      const images = Array.from(gallery.querySelectorAll('img'));
+      on.forEach(([name, fn]) => gallery.addEventListener(name, fn, { passive: true }));
+      images.forEach((img) => img.addEventListener('load', reset));
+      return () => {
+        on.forEach(([name, fn]) => gallery.removeEventListener(name, fn));
+        images.forEach((img) => img.removeEventListener('load', reset));
+      };
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
   const showScreen = (project, k) =>
@@ -141,10 +190,22 @@ export default function Projects() {
                   </div>
                 )}
                 {/* On a phone: every screen in a row you swipe sideways. */}
-                <div className={styles.gallery}>
+                <div
+                  className={styles.gallery}
+                  ref={(el) => {
+                    galleriesRef.current[i] = el;
+                  }}
+                >
                   {project.screens.map((screen) => (
                     <figure key={screen.label}>
-                      <img className={styles[project.shape]} src={screen.image} alt={screen.alt} loading="lazy" />
+                      <img
+                        className={styles[project.shape]}
+                        src={screen.image}
+                        alt={screen.alt}
+                        width={project.size[0]}
+                        height={project.size[1]}
+                        loading="lazy"
+                      />
                       <figcaption>{screen.label}</figcaption>
                     </figure>
                   ))}
@@ -170,6 +231,8 @@ export default function Projects() {
                     key={screen.label}
                     className={`${styles.shot} ${styles[project.shape]} ${k === shown[i] ? styles.on : ''}`}
                     src={screen.image}
+                    width={project.size[0]}
+                    height={project.size[1]}
                     alt={k === shown[i] ? screen.alt : ''}
                   />
                 ))}
@@ -183,7 +246,14 @@ export default function Projects() {
                     aria-current={k === shown[i] ? 'true' : undefined}
                     onClick={() => showScreen(i, k)}
                   >
-                    <img className={styles[project.shape]} src={screen.image} alt="" loading="lazy" />
+                    <img
+                      className={styles[project.shape]}
+                      src={screen.image}
+                      alt=""
+                      width={project.size[0]}
+                      height={project.size[1]}
+                      loading="lazy"
+                    />
                     <span>{screen.label}</span>
                     {k === shown[i] && <span className={styles.timer} aria-hidden="true" onAnimationEnd={() => showScreen(i, k + 1)} />}
                   </button>

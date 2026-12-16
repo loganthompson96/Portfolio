@@ -87,6 +87,7 @@ export const education = [
  * kind: what it is. stack: technology tags.
  * screens: the app's screens, first one shown first. label names it under its thumbnail.
  * shape: 'phone' for tall screenshots, 'wide' for browser ones.
+ * size: the screenshots' width and height in pixels, so the page can lay them out before they load.
  * color: the panel behind the screenshots.
  * links: public pages for the project, such as its repo or App Store page. Leave a
  * private repo out: visitors would only see GitHub's 404.
@@ -106,6 +107,7 @@ export const projects = [
       { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
     ],
     shape: 'phone',
+    size: [639, 1391],
     links: [],
     color: '#CDEFEA',
   },
@@ -122,6 +124,7 @@ export const projects = [
       { label: 'Investments', image: financetrackerInvestments, alt: 'FinanceTracker investments, with value by account (demo data)' },
     ],
     shape: 'wide',
+    size: [1600, 1200],
     links: [],
     color: '#FFD7B5',
   },
@@ -137,6 +140,7 @@ export const projects = [
       { label: 'Nights', image: pokertrackerNights, alt: 'PokerTracker list of past nights and tournaments (demo data)' },
     ],
     shape: 'wide',
+    size: [1600, 1200],
     links: [],
     color: '#FF8C69',
   },
@@ -152,6 +156,7 @@ export const projects = [
       { label: 'Search', image: athenaSearch, alt: 'Athena search results from Google Books' },
     ],
     shape: 'phone',
+    size: [600, 1298],
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/us/app/athena-book-tracker/id1517924291' },
       { label: 'Code on GitHub', href: 'https://github.com/heysaik/project-athena' },
