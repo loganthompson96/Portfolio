@@ -10,7 +10,7 @@ const SECTIONS = [
   { id: 'education', label: 'Education' },
 ];
 
-// The phone menu: every section of the page, as big stickers. Resume, GitHub and LinkedIn are by the photo and in Say hello.
+// The phone menu: every section of the page, as big stickers. Resume, email, GitHub and LinkedIn are by the photo and in Say hello.
 const MENU = [...SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label })), { href: '#contact', label: 'Say hello' }];
 const MENU_COLORS = ['', 'coral', '', 'teal'];
 
