@@ -211,23 +211,24 @@
     padding: 96px 24px 64px;
   }
 
-  /* The card is pulled in from the screen edges, so its shadow isn't cut off. */
+  /* On a phone a card would only squeeze the text, so each job sits on the page, with a line between. */
   .job {
     grid-template-columns: 1fr;
     grid-template-areas: 'head' 'main' 'side';
     gap: 20px;
-    margin: 0 4px 0 12px;
-    padding: 28px 22px 30px;
-    border-radius: 22px;
-    box-shadow: 0 0 0 5px var(--paper), -10px 10px 0 5px var(--ink);
+    padding: 36px 0 44px;
+    border-top: 2px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .job + .job {
-    margin-top: 48px;
+    margin-top: 0;
   }
 
   .summary {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .role {
@@ -253,7 +254,9 @@
     rotate: -1deg;
   }
 
+  /* Teal would vanish on the teal page, so the middle sticker is the lighter seafoam here. */
   .impact li:nth-child(3n + 2) {
+    background: var(--seafoam);
     rotate: 1deg;
   }
 
