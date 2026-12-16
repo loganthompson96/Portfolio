@@ -50,7 +50,7 @@ export const jobs = [
     company: 'WinCo Foods',
     role: 'Software Engineer',
     location: 'Boise, Idaho',
-    dates: 'Jun 2026 to now',
+    dates: 'Jun 2026 – Present',
     note: 'Just started: more soon',
     summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
     stack: [],
@@ -61,7 +61,7 @@ export const jobs = [
     company: 'American Credit Acceptance',
     role: 'Software Engineer',
     location: 'Boise, Idaho',
-    dates: 'Nov 2022 to Jun 2026',
+    dates: 'Nov 2022 – Jun 2026',
     summary:
       'Built full-stack web apps for the servicing side of an auto lender: the tools the business uses to manage loans after they are made, from vehicle recovery to valuations and reporting.',
     stack: ['C# / .NET', 'Angular', 'AWS', 'SQL', 'Bamboo'],
@@ -77,12 +77,11 @@ export const jobs = [
   },
 ];
 
-export const education = {
-  school: 'UC Santa Cruz',
-  degree: 'B.S. Computer Science, 2022',
-  blurb:
-    'Where I learned to program, under the redwoods, as a proud Banana Slug. Slow and steady, and always leaving a trail.',
-};
+/* Most recent first. */
+export const education = [
+  { school: 'UC Santa Cruz', study: 'B.S. Computer Science', dates: '2020 – 2022' },
+  { school: 'American River College', study: 'Computer Science', dates: '2017 – 2020' },
+];
 
 /*
  * kind: what it is. stack: technology tags.

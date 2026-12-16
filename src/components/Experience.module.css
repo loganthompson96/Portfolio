@@ -45,13 +45,6 @@
   grid-area: side;
 }
 
-.dates {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
 .name {
   margin: 0;
   line-height: 0.9;
@@ -64,12 +57,12 @@
   margin: 26px 0 0 6px;
 }
 
-/* Role, team and location on one line, with a slash between. */
+/* Role, location and dates on one line, with a slash between. */
 .role {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-size: 17px;
   line-height: 1.4;
 }

@@ -10,9 +10,17 @@ export default function Education() {
           <h2 id="education-title" className={`${styles.title} display`}>
             Education
           </h2>
-          <h3 className={`${styles.school} display`}>{education.school}</h3>
-          <p className={styles.degree}>{education.degree}</p>
-          <p className={styles.blurb}>{education.blurb}</p>
+          <ul className={styles.schools}>
+            {education.map(({ school, study, dates }) => (
+              <li key={school}>
+                <h3 className={`${styles.school} display`}>{school}</h3>
+                <p className={styles.study}>
+                  <span className={styles.field}>{study}</span>
+                  <span>{dates}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
         <BananaSlug />
       </div>
