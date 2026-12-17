@@ -22,7 +22,7 @@ export const person = {
   name: 'Logan Thompson',
   headline: ['Software', 'Engineer'],
   // One line under the headline: who you are and what you build.
-  intro: 'Full-stack engineer specializing in C# / .NET, Angular, React, SQL, AWS and Swift.',
+  intro: 'Full-stack .NET and AWS engineer who also ships iOS apps.',
   email: 'loganthompson96@gmail.com',
   github: 'https://github.com/loganthompson96',
   linkedin: 'https://www.linkedin.com/in/loganthompson96/',
@@ -64,14 +64,14 @@ export const jobs = [
     dates: 'Nov 2022 – Jun 2026',
     summary:
       'Built full-stack web apps for the servicing side of an auto lender: the tools the business uses to manage loans after they are made, from vehicle recovery to valuations and reporting.',
-    stack: ['C# / .NET', 'Angular', 'AWS', 'SQL', 'Bamboo'],
+    stack: ['C# / .NET', 'Angular', 'Python', 'AWS', 'SQL', 'Bamboo'],
     impact: [
       { value: '$2.9M', label: 'in business value from faster vehicle recovery, with new repossession logic in .NET' },
       { value: '$500k', label: 'a year in revenue from an Angular front end on a vehicle valuation API' },
       { value: '98%', label: 'shorter load times from rewriting database queries and lazy loading' },
     ],
     points: [
-      'Architected cloud applications on .NET, Angular and AWS, built to scale and deploy reliably',
+      'Architected and built cloud and on-prem applications with .NET, Angular and Python',
       'Built and maintained the Bamboo CI/CD pipelines, with SonarQube and JFrog Xray checking code quality and security before every release',
     ],
   },
