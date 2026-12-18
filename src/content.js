@@ -97,9 +97,9 @@ export const projects = [
   {
     name: 'DriveWise',
     kind: 'iOS app',
-    stack: ['Swift', 'SwiftUI', 'MapKit', 'MVVM'],
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'WeatherKit', 'Python'],
     description:
-      'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
+      'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, airport rush hours, local events and restaurant density, with the scoring calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
     screens: [
       { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map with a shopping mall selected: high demand for DoorDash and the live signals behind it' },
       { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now and today's best window" },
@@ -125,7 +125,10 @@ export const projects = [
     ],
     shape: 'wide',
     size: [1600, 1200],
-    links: [],
+    links: [
+      { label: 'Live demo', href: 'https://logan-finance-demo.onrender.com' },
+      { label: 'Code on GitHub', href: 'https://github.com/loganthompson96/FinanceTracker' },
+    ],
     color: '#FFD7B5',
   },
   {
@@ -133,15 +136,15 @@ export const projects = [
     kind: 'Full-stack web app',
     stack: ['React', 'Node', 'Express', 'PostgreSQL'],
     description:
-      'Season standings for a recurring home game. Players log their own results, admins close each night only once it balances to zero, and access is by invitation.',
+      'All-time standings and player history for a recurring home game. Players log their own results, admins close each night and check it adds up to zero, and access is by one-time invite links. Money is kept in exact cents and the database enforces the rules.',
     screens: [
       { label: 'Tonight', image: pokertracker, alt: "PokerTracker's Tonight page, with a player's result shown on a playing card (demo data)" },
-      { label: 'Standings', image: pokertrackerStandings, alt: "PokerTracker season standings, with each player's nights, average and total (demo data)" },
+      { label: 'Standings', image: pokertrackerStandings, alt: "PokerTracker overall standings, with each player's nights, average and total (demo data)" },
       { label: 'Nights', image: pokertrackerNights, alt: 'PokerTracker list of past nights and tournaments (demo data)' },
     ],
     shape: 'wide',
     size: [1600, 1200],
-    links: [],
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/loganthompson96/PokerTracker' }],
     color: '#FF8C69',
   },
   {
