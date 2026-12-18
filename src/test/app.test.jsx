@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import App from '../App.jsx';
 import { jobs, person, projects, sectionColors } from '../content.js';
+import { CLEAR_MS, RISE_MS } from '../components/TideJump.jsx';
 
 describe('App', () => {
   it('opens with the headline and the photo', () => {
@@ -96,5 +97,23 @@ describe('App', () => {
     const colored = Array.from(container.querySelectorAll('[data-bg]'));
     expect(colored.map((el) => el.id)).toEqual(Object.keys(sectionColors));
     expect(colored.map((el) => el.dataset.bg)).toEqual(Object.values(sectionColors));
+  });
+
+  it('carries you to a section on a tide of its colour', () => {
+    vi.useFakeTimers();
+    try {
+      render(<App />);
+      const bar = screen.getAllByRole('navigation', { name: 'Sections' })[0];
+      fireEvent.click(within(bar).getByRole('link', { name: 'Projects' }));
+      expect(screen.getByTestId('tide')).toHaveStyle({ '--tide': sectionColors.projects });
+      expect(window.location.hash).not.toBe('#projects');
+      act(() => vi.advanceTimersByTime(RISE_MS));
+      expect(window.location.hash).toBe('#projects');
+      act(() => vi.advanceTimersByTime(CLEAR_MS));
+      expect(screen.queryByTestId('tide')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+      window.location.hash = '';
+    }
   });
 });
