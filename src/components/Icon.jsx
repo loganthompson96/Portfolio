@@ -24,6 +24,9 @@ const PATHS = {
   ),
   hello: <path d="M4 5h16v11H9l-5 4z" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  expand: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
+  left: <path d="M15 5l-7 7 7 7" />,
+  right: <path d="M9 5l7 7-7 7" />,
 };
 
 export default function Icon({ name, size = 20 }) {

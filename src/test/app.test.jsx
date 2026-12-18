@@ -118,4 +118,16 @@ describe('App', () => {
       window.location.hash = '';
     }
   });
+
+  it('opens the big screen full size and steps through the rest', () => {
+    render(<App />);
+    const [drivewise] = projects;
+    fireEvent.click(screen.getAllByRole('button', { name: `${drivewise.screens[0].alt}. View full size` })[0]);
+    const dialog = screen.getByRole('dialog', { name: `${drivewise.name}: ${drivewise.screens[0].label}` });
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Next screen' }));
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: /DriveWise/ })).not.toBeInTheDocument();
+  });
 });

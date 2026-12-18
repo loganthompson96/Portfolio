@@ -122,7 +122,7 @@ export const projects = [
     screens: [
       { label: 'Dashboard', image: financetracker, alt: 'FinanceTracker dashboard with net worth, where the money sits, and upcoming payments (demo data)' },
       { label: 'Ask: spending', image: financetrackerAskSpending, alt: "FinanceTracker's Ask page answering how much was spent last month by category, with a table of categories and the lookup it used (demo data)" },
-      { label: 'Ask: loan and crypto', image: financetrackerAskLoan, alt: "FinanceTracker's Ask page answering when the car loan is paid off with $100 extra a month, and how much of net worth is in crypto (demo data)" },
+      { label: 'Ask: payoff', image: financetrackerAskLoan, alt: "FinanceTracker's Ask page answering when the car loan is paid off with $100 extra a month, and how much of net worth is in crypto (demo data)" },
       { label: 'Transactions', image: financetrackerTransactions, alt: 'FinanceTracker transactions, with search and filters by account and category (demo data)' },
       { label: 'Debts', image: financetrackerDebts, alt: 'FinanceTracker debts, showing where an extra dollar saves the most interest (demo data)' },
       { label: 'Investments', image: financetrackerInvestments, alt: 'FinanceTracker investments, with value by account (demo data)' },
