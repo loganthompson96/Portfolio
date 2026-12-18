@@ -10,6 +10,8 @@ import drivewiseAnalytics from './assets/drivewise-analytics.jpg';
 import drivewiseForecast from './assets/drivewise-forecast.jpg';
 import drivewiseLog from './assets/drivewise-log.jpg';
 import drivewise from './assets/drivewise.jpg';
+import financetrackerAskLoan from './assets/financetracker-ask-loan.jpg';
+import financetrackerAskSpending from './assets/financetracker-ask-spending.jpg';
 import financetrackerDebts from './assets/financetracker-debts.jpg';
 import financetrackerInvestments from './assets/financetracker-investments.jpg';
 import financetrackerTransactions from './assets/financetracker-transactions.jpg';
@@ -119,6 +121,8 @@ export const projects = [
       'A private dashboard that brings bank, brokerage, crypto and loan accounts into one view. Data stays encrypted behind a master password, and a built-in MCP server lets Claude answer questions about spending and net worth.',
     screens: [
       { label: 'Dashboard', image: financetracker, alt: 'FinanceTracker dashboard with net worth, where the money sits, and upcoming payments (demo data)' },
+      { label: 'Ask: spending', image: financetrackerAskSpending, alt: "FinanceTracker's Ask page answering how much was spent last month by category, with a table of categories and the lookup it used (demo data)" },
+      { label: 'Ask: loan and crypto', image: financetrackerAskLoan, alt: "FinanceTracker's Ask page answering when the car loan is paid off with $100 extra a month, and how much of net worth is in crypto (demo data)" },
       { label: 'Transactions', image: financetrackerTransactions, alt: 'FinanceTracker transactions, with search and filters by account and category (demo data)' },
       { label: 'Debts', image: financetrackerDebts, alt: 'FinanceTracker debts, showing where an extra dollar saves the most interest (demo data)' },
       { label: 'Investments', image: financetrackerInvestments, alt: 'FinanceTracker investments, with value by account (demo data)' },
