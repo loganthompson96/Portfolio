@@ -29,7 +29,7 @@ export const person = {
   github: 'https://github.com/loganthompson96',
   linkedin: 'https://www.linkedin.com/in/loganthompson96/',
   // Served from public/. Replace that file to update the resume.
-  resume: './Logan-Thompson-Resume.pdf',
+  resume: `./Logan-Thompson-Resume.pdf?v=${import.meta.env.RESUME_VERSION}`,
   // The page that shows the resume, with a way back to the portfolio.
   resumePage: './resume.html',
 };

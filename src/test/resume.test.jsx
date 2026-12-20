@@ -13,6 +13,7 @@ describe('Resume page', () => {
     expect(screen.getByRole('link', { name: 'Back to portfolio' })).toHaveAttribute('href', './');
     const download = screen.getByRole('link', { name: 'Download PDF' });
     expect(download).toHaveAttribute('href', person.resume);
+    expect(person.resume).toMatch(/\.pdf\?v=[0-9a-f]{8}$/);
     expect(download).toHaveAttribute('download');
     expect(screen.getByText('Loading the resume…')).toBeInTheDocument();
   });
