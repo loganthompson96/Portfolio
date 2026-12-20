@@ -73,7 +73,7 @@ a:focus-visible {
 }
 
 /*
- * Whatever splashes on a click also lifts under the mouse: tags and titles here (data-lift), boxes,
+ * Whatever splashes on a click also lifts under the mouse, as do links and buttons: tags and titles here (data-lift), boxes,
  * photo and stickers in their own styles. A title is only as wide as its words, so the empty space
  * beside it doesn't react.
  */
@@ -119,11 +119,6 @@ a:focus-visible {
   z-index: 40;
   overflow: hidden;
   pointer-events: none;
-}
-
-/* A menu link splashes as its tide sets off: the drops get a layer of their own, above the wave. */
-html.tide .splashes {
-  view-transition-name: splashes;
 }
 
 .splashes i {

@@ -197,7 +197,6 @@ export default function Projects() {
                     className={`${styles.jump} ${i === active ? styles.on : ''}`}
                     aria-current={i === active ? 'true' : undefined}
                     onClick={() => goTo(i, true)}
-                    data-splash
                   >
                     {project.name}
                   </button>
@@ -313,7 +312,6 @@ export default function Projects() {
                     aria-current={k === shown[i] ? 'true' : undefined}
                     onClick={() => showScreen(i, k)}
                     title={screen.label}
-                    data-splash="small"
                   >
                     <img
                       className={styles[project.shape]}

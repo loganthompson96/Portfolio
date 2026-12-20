@@ -5,7 +5,8 @@ import { NARROW } from '../lib/showcase.js';
 /**
  * Two bits of motion for the whole page. Content marked data-deal slides in from alternating
  * sides each time you scroll to its section. A click on anything marked data-splash throws drops
- * from where it landed (a smaller burst for data-splash="small"). With Reduce Motion neither runs, and nothing is ever hidden.
+ * from where it landed (a smaller burst for data-splash="small"). Links and buttons don't get one: they
+ * already do something when pressed. With Reduce Motion neither runs, and nothing is ever hidden.
  */
 export default function Motion() {
   const layerRef = useRef(null);
@@ -20,19 +21,9 @@ export default function Motion() {
     const onClick = (e) => {
       const box = e.target.closest?.('[data-splash]');
       if (!box?.animate) return;
-      // Pressing Enter on a link clicks it with no position, so splash from its middle.
-      const keyed = e.detail === 0;
-      // Choosing from the phone menu closes it, and a link that's gone has no middle.
-      if (keyed && !box.isConnected) return;
       // Dragging to select a box's text ends in a click too; that isn't a tap on the box.
-      if (!keyed && pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 6) return;
-      const r = box.getBoundingClientRect();
-      splash(
-        layerRef.current,
-        keyed ? r.left + r.width / 2 : e.clientX,
-        keyed ? r.top + r.height / 2 : e.clientY,
-        box.dataset.splash === 'small' ? 0.65 : 1,
-      );
+      if (pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 6) return;
+      splash(layerRef.current, e.clientX, e.clientY, box.dataset.splash === 'small' ? 0.65 : 1);
       box.animate([{}, { scale: 0.95, offset: 0.3 }, {}], { duration: 260 });
     };
     document.addEventListener('pointerdown', onDown);

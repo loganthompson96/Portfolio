@@ -91,7 +91,7 @@ export default function Header() {
         style={{ '--under': under }}
       >
         <div className={styles.inner}>
-          <a href="#top" className={stickers.sticker} style={{ '--t': '-2deg' }} data-splash>
+          <a href="#top" className={stickers.sticker} style={{ '--t': '-2deg' }}>
             {person.name}
           </a>
           <nav aria-label="Sections" className={styles.nav}>
@@ -106,7 +106,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <a href="#contact" className={`${stickers.sticker} ${stickers.coral} ${styles.hello}`} style={{ '--t': '2deg' }} data-splash>
+          <a href="#contact" className={`${stickers.sticker} ${stickers.coral} ${styles.hello}`} style={{ '--t': '2deg' }}>
             <Icon name="hello" size={18} />
             Say hello
           </a>
@@ -118,7 +118,6 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="menu"
             onClick={() => setMenuOpen(true)}
-            data-splash
           >
             <Icon name="menu" size={18} />
             Menu
@@ -128,10 +127,10 @@ export default function Header() {
       {menuOpen && (
         <div id="menu" className={styles.menu} role="dialog" aria-modal="true" aria-label="Menu">
           <div className={styles.menuTop}>
-            <a href="#top" className={stickers.sticker} style={{ '--t': '-2deg' }} data-splash onClick={() => setMenuOpen(false)}>
+            <a href="#top" className={stickers.sticker} style={{ '--t': '-2deg' }} onClick={() => setMenuOpen(false)}>
               {person.name}
             </a>
-            <button ref={closeRef} type="button" className={`${stickers.sticker} ${stickers.black}`} style={{ '--t': '2deg' }} onClick={closeMenu} data-splash>
+            <button ref={closeRef} type="button" className={`${stickers.sticker} ${stickers.black}`} style={{ '--t': '2deg' }} onClick={closeMenu}>
               Close
             </button>
           </div>
@@ -143,7 +142,6 @@ export default function Header() {
                 className={`${stickers.sticker} ${stickers.big} display ${MENU_COLORS[i] ? stickers[MENU_COLORS[i]] : ''}`}
                 style={{ '--t': `${[-3, 2, -2, 3, -1.5, 2.5, -2.5][i]}deg` }}
                 onClick={() => setMenuOpen(false)}
-                data-splash
               >
                 {label}
               </a>

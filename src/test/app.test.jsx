@@ -86,12 +86,12 @@ describe('App', () => {
 
   it('shows a screen when its thumbnail is clicked', () => {
     render(<App />);
-    const [drivewise] = projects;
-    const strip = screen.getByRole('group', { name: `${drivewise.name} screens` });
-    const second = drivewise.screens[1];
+    const [first] = projects;
+    const strip = screen.getByRole('group', { name: `${first.name} screens` });
+    const second = first.screens[1];
     fireEvent.click(within(strip).getByRole('button', { name: second.label }));
     expect(within(strip).getByRole('button', { name: second.label })).toHaveAttribute('aria-current', 'true');
-    expect(within(strip).getByRole('button', { name: drivewise.screens[0].label })).not.toHaveAttribute('aria-current');
+    expect(within(strip).getByRole('button', { name: first.screens[0].label })).not.toHaveAttribute('aria-current');
   });
 
   it('gives every section its colour, in page order', () => {
@@ -255,8 +255,11 @@ describe('App', () => {
       const drops = container.querySelectorAll('.splashes i');
       expect(drops).toHaveLength(13);
       expect(drops[0].style.left).toBe('125px');
-      fireEvent.click(screen.getByRole('img', { name: person.name }));
+      fireEvent.click(screen.getByRole('img', { name: person.name }), { detail: 1, clientX: 200, clientY: 100 });
       expect(container.querySelectorAll('.splashes i')).toHaveLength(26);
+      // Anything you press to go somewhere or do something is left alone.
+      fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+      expect(container.querySelector(':is(a, button)[data-splash], :is(a, button) [data-splash], [data-splash] :is(a, button)')).toBeNull();
       unmount();
     } finally {
       delete Element.prototype.animate;
@@ -265,23 +268,23 @@ describe('App', () => {
 
   it('opens the big screen full size and steps through the rest', () => {
     render(<App />);
-    const [drivewise] = projects;
-    fireEvent.click(screen.getAllByRole('button', { name: `${drivewise.screens[0].alt}. View full size` })[0]);
-    const dialog = screen.getByRole('dialog', { name: `${drivewise.name}: ${drivewise.screens[0].label}` });
-    expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
+    const [first] = projects;
+    fireEvent.click(screen.getAllByRole('button', { name: `${first.screens[0].alt}. View full size` })[0]);
+    const dialog = screen.getByRole('dialog', { name: `${first.name}: ${first.screens[0].label}` });
+    expect(within(dialog).getByRole('img', { name: first.screens[0].alt })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Next screen' }));
-    expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    expect(within(dialog).getByRole('img', { name: first.screens[1].alt })).toBeInTheDocument();
     const swipe = (x, y) => {
       fireEvent.touchStart(dialog, { touches: [{ clientX: 200, clientY: 200 }] });
       fireEvent.touchEnd(dialog, { touches: [], changedTouches: [{ clientX: 200 + x, clientY: 200 + y }] });
     };
     swipe(120, 5);
-    expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
+    expect(within(dialog).getByRole('img', { name: first.screens[0].alt })).toBeInTheDocument();
     swipe(-120, 5);
-    expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    expect(within(dialog).getByRole('img', { name: first.screens[1].alt })).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('dialog', { name: /DriveWise/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: new RegExp(first.name) })).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe('');
   });
 });

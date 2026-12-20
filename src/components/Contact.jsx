@@ -26,7 +26,6 @@ export default function Contact() {
               className={`${stickers.sticker} ${stickers.card} ${color ? stickers[color] : ''} ${styles.card}`}
               style={{ '--t': tilt }}
               data-deal
-              data-splash
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <Icon name={icon} size={30} />

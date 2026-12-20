@@ -68,7 +68,6 @@ export default function Hero() {
             style={{ '--t': tilt }}
             href={href}
             data-deal="narrow"
-            data-splash
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             <Icon name={icon} />
