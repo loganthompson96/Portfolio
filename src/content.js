@@ -102,23 +102,6 @@ export const education = [
  */
 export const projects = [
   {
-    name: 'DriveWise',
-    kind: 'iOS app',
-    stack: ['Swift', 'SwiftUI', 'MapKit', 'WeatherKit', 'Python'],
-    description:
-      'Helps rideshare drivers decide when to drive and where to wait. It scores each zone in real time from the time of day, weather, airport rush hours, local events and nearby restaurants. The scoring was calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
-    screens: [
-      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map: named zones around the city, each with its demand score, event pins, and the top zone marked High' },
-      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now, with a local event behind it, and today's best window" },
-      { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
-      { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
-    ],
-    shape: 'phone',
-    size: [639, 1391],
-    links: [],
-    color: '#CDEFEA',
-  },
-  {
     name: 'FinanceTracker',
     kind: 'Full-stack web app',
     stack: ['.NET', 'React', 'PostgreSQL', 'MCP'],
@@ -139,6 +122,23 @@ export const projects = [
       { label: 'Code on GitHub', href: 'https://github.com/loganthompson96/FinanceTracker' },
     ],
     color: '#FFD7B5',
+  },
+  {
+    name: 'DriveWise',
+    kind: 'iOS app',
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'WeatherKit', 'Python'],
+    description:
+      'Helps rideshare drivers decide when to drive and where to wait. It scores each zone in real time from the time of day, weather, airport rush hours, local events and nearby restaurants. The scoring was calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
+    screens: [
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map: named zones around the city, each with its demand score, event pins, and the top zone marked High' },
+      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now, with a local event behind it, and today's best window" },
+      { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
+      { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
+    ],
+    shape: 'phone',
+    size: [639, 1391],
+    links: [],
+    color: '#CDEFEA',
   },
   {
     name: 'PokerTracker',
