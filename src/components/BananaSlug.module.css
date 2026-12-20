@@ -1,4 +1,6 @@
 .slug {
+  position: relative;
+  z-index: 2;
   flex: 1 1 360px;
   display: flex;
   justify-content: center;
@@ -8,6 +10,64 @@
   width: 100%;
   max-width: 460px;
   overflow: visible;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 88%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button .svg {
+  display: block;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--ocean);
+  outline-offset: 10px;
+  border-radius: 16px;
+}
+
+@media (hover: hover) {
+  .button {
+    transition: scale 0.28s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .button:hover {
+    scale: 1.05;
+  }
+}
+
+/* His slime: over the section's text, under him, as wide as the screen. */
+.goo {
+  --slime: #c8ea4b;
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.goo > svg {
+  position: absolute;
+  overflow: visible;
+}
+
+/* The trail he leaves on a lap, with a shine along it. */
+.goo > div {
+  position: absolute;
+  box-sizing: border-box;
+  height: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: linear-gradient(rgb(255 255 255 / 0.7) 0 0) 14px 3px / calc(100% - 40px) 3px no-repeat, var(--slime);
 }
 
 @keyframes inch {
@@ -28,6 +88,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .slug {
     animation: inch 7s ease-in-out infinite alternate;
+  }
+
+  .slug[data-busy] {
+    animation-play-state: paused;
   }
 
   .body {

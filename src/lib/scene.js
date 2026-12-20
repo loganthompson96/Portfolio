@@ -55,8 +55,3 @@ export function sectionAt(y, tops) {
   for (let k = tops.length - 1; k >= 0; k--) if (tops[k] <= y) return k;
   return 0;
 }
-
-/** How far a section's content has risen into place, from 0 (just below the screen) to 1. */
-export function riseProgress(top, viewportHeight) {
-  return clamp01((viewportHeight - top) / (viewportHeight * 0.7));
-}

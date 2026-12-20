@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WAVE_REACH, inkFor, riseProgress, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
+import { WAVE_REACH, inkFor, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
 import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
 
 describe('section waves', () => {
@@ -41,11 +41,6 @@ describe('background lines', () => {
   it('finds the section at a height on screen', () => {
     expect(sectionAt(300, [-900, 200, 1200])).toBe(1);
     expect(sectionAt(100, [-900, 200, 1200])).toBe(0);
-  });
-
-  it('rises content fully once its section is well up the screen', () => {
-    expect(riseProgress(800, 800)).toBe(0);
-    expect(riseProgress(0, 800)).toBe(1);
   });
 });
 

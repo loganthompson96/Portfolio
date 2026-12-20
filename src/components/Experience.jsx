@@ -8,8 +8,8 @@ const filled = (text) => Boolean(text) && !/^\s*\[/.test(text);
 export default function Experience() {
   return (
     <section id="experience" className={styles.section} data-bg={sectionColors.experience} aria-labelledby="experience-title">
-      <div className={`${styles.body} lift`} data-rise>
-        <h2 id="experience-title" className={`${styles.title} display`}>
+      <div className={`${styles.body} lift`}>
+        <h2 id="experience-title" className={`${styles.title} display`} data-deal data-splash data-lift="title">
           Experience
         </h2>
         <div>
@@ -20,21 +20,21 @@ export default function Experience() {
             // With no points written, the technologies take their place under the summary.
             const tagsInMain = hasMain && points.length === 0;
             const stack = job.stack.length > 0 && (
-              <ul className={styles.stack} aria-label={`Technologies used at ${job.company}`}>
+              <ul className={styles.stack} data-deal aria-label={`Technologies used at ${job.company}`}>
                 {job.stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
+                  <li key={tech} data-splash="small" data-lift="tag">{tech}</li>
                 ))}
               </ul>
             );
             const note = job.note && (
-              <p className={`${stickers.sticker} ${stickers.seafoam} ${styles.note}`} style={{ '--t': '-2deg' }}>
+              <p className={`${stickers.sticker} ${stickers.seafoam} ${styles.note}`} style={{ '--t': '-2deg' }} data-splash>
                 {job.note}
               </p>
             );
             return (
               <article key={job.company} className={`${styles.job} ${tagsInMain && note && job.impact.length === 0 ? styles.noteOnly : ''}`}>
-                <header className={styles.head}>
-                  <h3 className={`${styles.name} display`}>{job.company}</h3>
+                <header className={styles.head} data-deal>
+                  <h3 className={`${styles.name} display`} data-splash data-lift="title">{job.company}</h3>
                   <p className={styles.role}>
                     {[job.role, job.location, job.dates].filter(Boolean).map((part, i) => (
                       <span key={part} className={i === 0 ? styles.title3 : styles.meta}>
@@ -47,11 +47,11 @@ export default function Experience() {
                 </header>
                 {hasMain && (
                   <div className={styles.main}>
-                    {summary && <p className={styles.summary}>{summary}</p>}
+                    {summary && <p className={styles.summary} data-deal>{summary}</p>}
                     {points.length > 0 && (
                       <ul className={styles.points}>
                         {points.map((point) => (
-                          <li key={point}>{point}</li>
+                          <li key={point} data-deal data-splash>{point}</li>
                         ))}
                       </ul>
                     )}
@@ -59,11 +59,11 @@ export default function Experience() {
                   </div>
                 )}
                 <div className={styles.side}>
-                  {hasMain && job.impact.length === 0 && note && <div className={styles.noteSlot}>{note}</div>}
+                  {hasMain && job.impact.length === 0 && note && <div className={styles.noteSlot} data-deal>{note}</div>}
                   {job.impact.length > 0 && (
                     <ul className={styles.impact} aria-label="Impact">
                       {job.impact.map((item) => (
-                        <li key={item.value}>
+                        <li key={item.value} data-deal data-splash>
                           <span className={`${styles.value} display`}>
                             {/* A leading $ is drawn smaller and solid, so the outline doesn't clog it. */}
                             {item.value.startsWith('$') ? (
@@ -77,7 +77,7 @@ export default function Experience() {
                           </span> <span className={styles.label}>{item.label}</span>
                         </li>
                       ))}
-                      {hasMain && note && <li className={styles.noteItem}>{note}</li>}
+                      {hasMain && note && <li className={styles.noteItem} data-deal>{note}</li>}
                     </ul>
                   )}
                   {!tagsInMain && stack}

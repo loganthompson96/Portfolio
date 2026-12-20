@@ -27,6 +27,9 @@
 
 .letter {
   display: inline-block;
+  /* Clicking a letter makes a splash, so don't highlight it too. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* The photo is a cut-out: the head breaks out of the top of its coral circle. */
@@ -106,6 +109,58 @@
   .me {
     transform-origin: 50% 100%;
     animation: pop 1.1s 0.95s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+}
+
+/*
+ * Under the mouse, the letters, the photo and the card each lift off the page, like the boxes in Experience.
+ * The photo grows from its bottom edge instead of moving up, so it stays planted.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .letter,
+  .me,
+  .intro {
+    transition: translate 0.28s cubic-bezier(0.2, 1.6, 0.4, 1), rotate 0.28s cubic-bezier(0.2, 1.6, 0.4, 1),
+      scale 0.28s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.2s, text-shadow 0.2s, filter 0.2s;
+  }
+
+  .letter {
+    position: relative;
+  }
+
+  .letter:hover {
+    z-index: 1;
+    translate: 0.02em -0.06em;
+    rotate: -3deg;
+    scale: 1.04;
+    text-shadow: -0.045em 0.045em 0 var(--coral);
+  }
+
+  .me:hover {
+    rotate: 0deg;
+    scale: 1.03;
+    filter: contrast(1.06) saturate(1.14) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 -5px 0 #fff)
+      drop-shadow(0 5px 0 #fff) drop-shadow(-20px 18px 0 #000);
+  }
+
+  .intro:hover {
+    translate: 4px -7px;
+    rotate: 0deg;
+    scale: 1.02;
+    box-shadow: 0 0 0 4px var(--paper), -14px 14px 0 4px var(--ink);
+  }
+
+  /* These keep the mouse on the old spot, so nothing flickers at the edges. */
+  .letter:hover::after,
+  .intro:hover::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -0.1em -0.03em;
+  }
+
+  .intro:hover::after {
+    inset: -4px -4px -20px -18px;
   }
 }
 

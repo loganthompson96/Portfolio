@@ -16,8 +16,8 @@ const CARDS = [
 export default function Contact() {
   return (
     <footer id="contact" className={styles.contact} data-bg={sectionColors.contact}>
-      <div className={`${styles.body} lift`} data-rise>
-        <h2 className={`${styles.title} display`}>Say hello</h2>
+      <div className={`${styles.body} lift`}>
+        <h2 className={`${styles.title} display`} data-deal data-splash data-lift="title">Say hello</h2>
         <div className={styles.cards}>
           {CARDS.map(({ href, label, value, icon, color, tilt, external }) => (
             <a
@@ -25,6 +25,8 @@ export default function Contact() {
               href={href}
               className={`${stickers.sticker} ${stickers.card} ${color ? stickers[color] : ''} ${styles.card}`}
               style={{ '--t': tilt }}
+              data-deal
+              data-splash
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <Icon name={icon} size={30} />

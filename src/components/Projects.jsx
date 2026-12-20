@@ -160,10 +160,10 @@ export default function Projects() {
     >
       <div className={`${styles.pin} lift`}>
         <div>
-          <h2 id="projects-title" className={`${styles.title} display`}>
+          <h2 id="projects-title" className={`${styles.title} display`} data-deal data-splash data-lift="title">
             Projects
           </h2>
-          <nav aria-label="Jump to a project">
+          <nav aria-label="Jump to a project" data-deal>
             <ol className={styles.names}>
               {projects.map((project, i) => (
                 <li key={project.name}>
@@ -172,6 +172,7 @@ export default function Projects() {
                     className={`${styles.jump} ${i === active ? styles.on : ''}`}
                     aria-current={i === active ? 'true' : undefined}
                     onClick={() => goTo(i, true)}
+                    data-splash
                   >
                     {project.name}
                   </button>
@@ -179,7 +180,7 @@ export default function Projects() {
               ))}
             </ol>
           </nav>
-          <div className={styles.descriptions}>
+          <div className={styles.descriptions} data-deal>
             {projects.map((project, i) => (
               <article
                 key={project.name}
@@ -189,11 +190,12 @@ export default function Projects() {
                 className={`${styles.description} ${i === active ? styles.on : ''}`}
                 onFocus={() => onDescriptionFocus(i)}
               >
-                <h3 className={`${styles.name} display`}>{project.name}</h3>
+                {/* On a phone the projects are a long list, so each later name is dealt in as you reach it. */}
+                <h3 className={`${styles.name} display`} data-deal={i > 0 ? '' : undefined} data-splash>{project.name}</h3>
                 <p className={styles.kind}>{project.kind}</p>
                 <ul className={styles.stack} aria-label="Built with">
                   {project.stack.map((tech) => (
-                    <li key={tech}>{tech}</li>
+                    <li key={tech} data-splash="small" data-lift="tag">{tech}</li>
                   ))}
                 </ul>
                 <p className={styles.text}>{project.description}</p>
@@ -244,7 +246,7 @@ export default function Projects() {
             ))}
           </div>
         </div>
-        <div className={styles.stage}>
+        <div className={styles.stage} data-deal>
           {projects.map((project, i) => (
             <div
               key={project.name}
@@ -285,6 +287,7 @@ export default function Projects() {
                     aria-current={k === shown[i] ? 'true' : undefined}
                     onClick={() => showScreen(i, k)}
                     title={screen.label}
+                    data-splash="small"
                   >
                     <img
                       className={styles[project.shape]}

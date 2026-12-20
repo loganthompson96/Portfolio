@@ -211,6 +211,41 @@
   rotate: -1deg;
 }
 
+/*
+ * Under the mouse a point or number straightens and pops off the page while its shadow stretches.
+ * The ::after keeps the mouse on the box's old spot, so it doesn't flicker at the edges.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .points li,
+  .impact li {
+    position: relative;
+    transition: translate 0.28s cubic-bezier(0.2, 1.6, 0.4, 1), rotate 0.28s cubic-bezier(0.2, 1.6, 0.4, 1),
+      scale 0.28s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.2s;
+  }
+
+  .points li:hover,
+  .impact li:not(.noteItem):hover {
+    z-index: 1;
+    translate: 4px -7px;
+    rotate: 0deg;
+    scale: 1.03;
+    box-shadow: -12px 12px 0 0 var(--ink);
+  }
+
+  /* A point is much wider than a number, so it grows less. */
+  .points li:hover {
+    scale: 1.015;
+  }
+
+  .points li:hover::after,
+  .impact li:not(.noteItem):hover::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3px -3px -16px -14px;
+  }
+}
+
 /* The note after the numbers: its own sticker, so no box around it, in the middle of the space they leave. */
 .impact li.noteItem:last-child {
   align-items: center;

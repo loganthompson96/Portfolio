@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { inkFor, riseProgress, sectionAt, tideLineY, waveEdgeY } from '../lib/scene.js';
+import { inkFor, sectionAt, tideLineY, waveEdgeY } from '../lib/scene.js';
 
 const LINES = 16;
 const STEP = 16;
@@ -9,7 +9,6 @@ const STEP = 16;
  * (from its data-bg), rolls the next section in on a wave as it comes up the screen,
  * and draws flowing lines across the page, black over light colours and white over dark.
  * The black lines are fainter, so they don't fight the text on the light sections.
- * Content marked data-rise lifts into place as its section arrives.
  */
 export default function Scene() {
   const canvasRef = useRef(null);
@@ -24,7 +23,6 @@ export default function Scene() {
     let sections = [];
     let colors = [];
     let inks = [];
-    let risers = [];
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -39,7 +37,6 @@ export default function Scene() {
       sections = Array.from(document.querySelectorAll('[data-bg]'));
       colors = sections.map((s) => s.dataset.bg);
       inks = colors.map(inkFor);
-      risers = Array.from(document.querySelectorAll('[data-rise]'));
     };
 
     const draw = (t) => {
@@ -78,14 +75,6 @@ export default function Scene() {
         }
         ctx.stroke();
       }
-
-      if (!still) {
-        for (const el of risers) {
-          const q = riseProgress(el.parentElement.getBoundingClientRect().top, height);
-          el.style.transform = `translateY(${(1 - q) * 120}px)`;
-          el.style.opacity = String(0.15 + 0.85 * q);
-        }
-      }
     };
 
     const loop = (t) => {
@@ -116,10 +105,6 @@ export default function Scene() {
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', drawStill);
       window.removeEventListener('pointermove', onPointer);
-      for (const el of risers) {
-        el.style.transform = '';
-        el.style.opacity = '';
-      }
     };
   }, []);
 

@@ -61,6 +61,76 @@ a:focus-visible {
 .page {
   position: relative;
   isolation: isolate;
+  /* Content dealt in from the sides starts past the edge; don't let it widen the page. */
+  overflow-x: clip;
+}
+
+/* Content waiting to be dealt in (Motion.jsx). Printing shows it all. */
+@media screen {
+  [data-waiting] {
+    opacity: 0 !important;
+  }
+}
+
+/*
+ * Whatever splashes on a click also lifts under the mouse: tags and titles here (data-lift), boxes,
+ * photo and stickers in their own styles. A title is only as wide as its words, so the empty space
+ * beside it doesn't react.
+ */
+[data-lift='title'] {
+  width: fit-content;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-lift] {
+    transition: translate 0.22s cubic-bezier(0.2, 1.6, 0.4, 1), scale 0.22s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.15s,
+      text-shadow 0.2s, background-color 0.2s;
+  }
+
+  [data-lift]:hover {
+    position: relative;
+    z-index: 1;
+    translate: 2px -4px;
+  }
+
+  [data-lift='tag']:hover {
+    scale: 1.06;
+    box-shadow: -5px 5px 0 0 var(--tag-shadow, var(--ink));
+  }
+
+  [data-lift='title']:hover {
+    translate: 3px -5px;
+    text-shadow: -0.09em 0.09em 0 var(--ink);
+  }
+
+  /* Keeps the mouse on the old spot, so nothing flickers at the edges. */
+  [data-lift]:hover::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px -2px -9px -8px;
+  }
+}
+
+/* Drops from a click, over everything and out of the mouse's way. */
+.splashes {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A menu link splashes as its tide sets off: the drops get a layer of their own, above the wave. */
+html.tide .splashes {
+  view-transition-name: splashes;
+}
+
+.splashes i {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
 }
 
 .scene {

@@ -3,6 +3,7 @@ import Education from './components/Education.jsx';
 import Experience from './components/Experience.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import Motion from './components/Motion.jsx';
 import Projects from './components/Projects.jsx';
 import Scene from './components/Scene.jsx';
 import TideJump from './components/TideJump.jsx';
@@ -20,6 +21,7 @@ export default function App() {
       <Contact />
       <Scene />
       <TideJump />
+      <Motion />
     </div>
   );
 }

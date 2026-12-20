@@ -43,7 +43,12 @@ export default function Hero() {
             {Array.from(line).map((letter) => {
               const i = index++;
               return (
-                <span key={i} className={styles.letter} style={{ '--i': i, '--r': `${TILTS[i % TILTS.length]}deg` }}>
+                <span
+                  key={i}
+                  className={styles.letter}
+                  style={{ '--i': i, '--r': `${TILTS[i % TILTS.length]}deg` }}
+                  data-splash
+                >
                   {letter}
                 </span>
               );
@@ -51,9 +56,9 @@ export default function Hero() {
           </span>
         ))}
       </h1>
-      <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" />
+      <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" data-splash />
       {/* After the photo, so on a phone the card can tuck over its bottom edge. */}
-      <p className={styles.intro}>{person.intro}</p>
+      <p className={styles.intro} data-splash>{person.intro}</p>
       <nav className={styles.cta} aria-label="Quick links">
         {QUICK.map(({ href, label, icon, color, tilt, external }) => (
           <a
@@ -61,6 +66,7 @@ export default function Hero() {
             className={`${stickers.sticker} ${color ? stickers[color] : ''}`}
             style={{ '--t': tilt }}
             href={href}
+            data-splash
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             <Icon name={icon} />

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { settle } from '../lib/motion.js';
 
 /**
  * Jumping to a section from a link (the bar, the phone menu, the name sticker) doesn't cut
@@ -29,6 +30,7 @@ export default function TideJump() {
       const jump = () => {
         if (window.location.hash === hash) target.scrollIntoView?.({ block: 'start' });
         else window.location.hash = hash;
+        settle();
       };
       const done = () => {
         root.classList.remove('tide', 'tide-down');

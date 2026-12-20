@@ -117,6 +117,8 @@
 }
 
 .stack li {
+  /* A black shadow would vanish on navy. */
+  --tag-shadow: var(--coral);
   padding: 3px 10px;
   border: 1.5px solid currentColor;
   border-radius: 999px;
@@ -421,7 +423,7 @@
 
   .name {
     position: static;
-    width: auto;
+    width: fit-content;
     height: auto;
     overflow: visible;
     clip-path: none;

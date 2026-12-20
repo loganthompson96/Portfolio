@@ -80,6 +80,7 @@
 }
 
 .card:hover {
+  box-shadow: 0 0 0 5px var(--paper), -17px 17px 0 5px var(--ink);
   transform: rotate(0) translateY(-6px);
 }
 
