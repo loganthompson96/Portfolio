@@ -98,7 +98,7 @@ export const education = [
  * color: the panel behind the screenshots.
  * links: public pages for the project, such as its repo or App Store page. Leave a
  * private repo out: visitors would only see GitHub's 404.
- * The FinanceTracker and PokerTracker screenshots use made-up demo data. The Athena ones are its App Store screenshots.
+ * The DriveWise shifts and the FinanceTracker and PokerTracker screenshots are made-up demo data. The Athena ones are its App Store screenshots.
  */
 export const projects = [
   {
@@ -106,10 +106,10 @@ export const projects = [
     kind: 'iOS app',
     stack: ['Swift', 'SwiftUI', 'MapKit', 'WeatherKit', 'Python'],
     description:
-      'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, airport rush hours, local events and restaurant density, with the scoring calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
+      'Helps rideshare drivers decide when to drive and where to wait. It scores each zone in real time from the time of day, weather, airport rush hours, local events and nearby restaurants. The scoring was calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
     screens: [
-      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map with a shopping mall selected: high demand for DoorDash and the live signals behind it' },
-      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now and today's best window" },
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map: named zones around the city, each with its demand score, event pins, and the top zone marked High' },
+      { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now, with a local event behind it, and today's best window" },
       { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
       { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
     ],
