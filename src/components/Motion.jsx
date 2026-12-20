@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { deal, splash } from '../lib/motion.js';
+import { NARROW } from '../lib/showcase.js';
 
 /**
  * Two bits of motion for the whole page. Content marked data-deal slides in from alternating
@@ -37,9 +38,18 @@ export default function Motion() {
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('click', onClick);
 
-    const cards = Array.from(document.querySelectorAll('[data-deal]'));
-    const observers = [];
-    if (window.IntersectionObserver) {
+    let observers = [];
+    let cards = [];
+    const stop = () => {
+      observers.forEach((observer) => observer.disconnect());
+      for (const el of cards) delete el.dataset.waiting;
+    };
+    const narrow = window.matchMedia?.(NARROW);
+    const start = () => {
+      stop();
+      // data-deal="narrow" and "wide" are for only one of the two Projects layouts.
+      const other = narrow?.matches ? 'wide' : 'narrow';
+      cards = Array.from(document.querySelectorAll('[data-deal]')).filter((el) => el.dataset.deal !== other);
       const dealer = new IntersectionObserver(
         (entries) =>
           entries
@@ -75,14 +85,18 @@ export default function Motion() {
         dealer.observe(el);
         leaver.observe(el);
       }
-      observers.push(dealer, sections, leaver);
+      observers = [dealer, sections, leaver];
+    };
+    if (window.IntersectionObserver) {
+      start();
+      narrow?.addEventListener?.('change', start);
     }
 
     return () => {
       document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('click', onClick);
-      observers.forEach((observer) => observer.disconnect());
-      for (const el of cards) delete el.dataset.waiting;
+      narrow?.removeEventListener?.('change', start);
+      stop();
     };
   }, []);
 

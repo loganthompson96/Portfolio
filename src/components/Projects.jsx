@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, sectionColors } from '../content.js';
-import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
+import { NARROW, activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
 import Icon from './Icon.jsx';
 import styles from './Projects.module.css';
 import stickers from './Sticker.module.css';
-
-/** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
-const NARROW = '(max-width: 820px), (max-height: 600px)';
 
 /**
  * A pinned showcase: the section holds still for one screen-height per project.
@@ -180,7 +177,8 @@ export default function Projects() {
               ))}
             </ol>
           </nav>
-          <div className={styles.descriptions} data-deal>
+          {/* Dealt in as one piece beside the stage; on a phone, where it's a long list, bit by bit. */}
+          <div className={styles.descriptions} data-deal="wide">
             {projects.map((project, i) => (
               <article
                 key={project.name}
@@ -190,17 +188,16 @@ export default function Projects() {
                 className={`${styles.description} ${i === active ? styles.on : ''}`}
                 onFocus={() => onDescriptionFocus(i)}
               >
-                {/* On a phone the projects are a long list, so each later name is dealt in as you reach it. */}
-                <h3 className={`${styles.name} display`} data-deal={i > 0 ? '' : undefined} data-splash>{project.name}</h3>
-                <p className={styles.kind}>{project.kind}</p>
-                <ul className={styles.stack} aria-label="Built with">
+                <h3 className={`${styles.name} display`} data-deal="narrow" data-splash>{project.name}</h3>
+                <p className={styles.kind} data-deal="narrow">{project.kind}</p>
+                <ul className={styles.stack} aria-label="Built with" data-deal="narrow">
                   {project.stack.map((tech) => (
                     <li key={tech} data-splash="small" data-lift="tag">{tech}</li>
                   ))}
                 </ul>
-                <p className={styles.text}>{project.description}</p>
+                <p className={styles.text} data-deal="narrow">{project.description}</p>
                 {project.links.length > 0 && (
-                  <div className={styles.links}>
+                  <div className={styles.links} data-deal="narrow">
                     {project.links.map((link) => (
                       <a
                         key={link.href}
@@ -217,6 +214,7 @@ export default function Projects() {
                 {/* On a phone: every screen in a row you swipe sideways. */}
                 <div
                   className={styles.gallery}
+                  data-deal="narrow"
                   ref={(el) => {
                     galleriesRef.current[i] = el;
                   }}

@@ -40,3 +40,6 @@ export function waveClip(rise, phase) {
   for (let k = 0; k <= 20; k++) points.push(`${k * 5}% ${(top + Math.sin(k * 0.9 + phase) * amp).toFixed(2)}%`);
   return `polygon(${points.join(',')},100% 100%,0% 100%)`;
 }
+
+/** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
+export const NARROW = '(max-width: 820px), (max-height: 600px)';
