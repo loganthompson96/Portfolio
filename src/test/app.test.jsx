@@ -110,6 +110,17 @@ describe('App', () => {
     try {
       render(<App />);
       const bar = screen.getAllByRole('navigation', { name: 'Sections' })[0];
+      // jsdom has no layout, so place Projects: first on screen, then a screen away.
+      const projectsSection = document.getElementById('projects');
+      const place = (top) => (projectsSection.getBoundingClientRect = () => ({ top, bottom: top + 3000 }));
+      projectsSection.scrollIntoView = vi.fn();
+      place(-400);
+      fireEvent.click(within(bar).getByRole('link', { name: 'Projects' }));
+      expect(document.startViewTransition).not.toHaveBeenCalled();
+      expect(projectsSection.scrollIntoView).toHaveBeenCalledWith({ block: 'start', behavior: 'smooth' });
+      window.location.hash = '';
+      place(2000);
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(9000);
       fireEvent.click(within(bar).getByRole('link', { name: 'Projects' }));
       expect(document.startViewTransition).toHaveBeenCalledTimes(1);
       expect(window.location.hash).toBe('#projects');
