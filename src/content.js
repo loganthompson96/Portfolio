@@ -121,7 +121,7 @@ export const projects = [
   {
     name: 'FinanceTracker',
     kind: 'Full-stack web app',
-    stack: ['.NET 10', 'React 19', 'PostgreSQL', 'MCP'],
+    stack: ['.NET', 'React', 'PostgreSQL', 'MCP'],
     description:
       'A private dashboard that brings bank, brokerage, crypto and loan accounts into one view. Data stays encrypted behind a master password, and a built-in MCP server lets Claude answer questions about spending and net worth.',
     screens: [
