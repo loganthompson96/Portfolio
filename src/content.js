@@ -10,6 +10,8 @@ import drivewiseAnalytics from './assets/drivewise-analytics.jpg';
 import drivewiseForecast from './assets/drivewise-forecast.jpg';
 import drivewiseLog from './assets/drivewise-log.jpg';
 import drivewise from './assets/drivewise.jpg';
+import financetrackerAskLoan from './assets/financetracker-ask-loan.jpg';
+import financetrackerAskSpending from './assets/financetracker-ask-spending.jpg';
 import financetrackerDebts from './assets/financetracker-debts.jpg';
 import financetrackerInvestments from './assets/financetracker-investments.jpg';
 import financetrackerTransactions from './assets/financetracker-transactions.jpg';
@@ -21,6 +23,8 @@ import pokertracker from './assets/pokertracker.jpg';
 export const person = {
   name: 'Logan Thompson',
   headline: ['Software', 'Engineer'],
+  // One line under the headline: who you are and what you build.
+  intro: 'Full-stack .NET and AWS engineer who also ships iOS apps.',
   email: 'loganthompson96@gmail.com',
   github: 'https://github.com/loganthompson96',
   linkedin: 'https://www.linkedin.com/in/loganthompson96/',
@@ -51,7 +55,6 @@ export const jobs = [
   {
     company: 'WinCo Foods',
     role: 'Software Engineer',
-    location: 'Boise, Idaho',
     dates: 'Jun 2026 – Present',
     note: 'Just started: more soon',
     summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
@@ -62,18 +65,17 @@ export const jobs = [
   {
     company: 'American Credit Acceptance',
     role: 'Software Engineer',
-    location: 'Boise, Idaho',
     dates: 'Nov 2022 – Jun 2026',
     summary:
       'Built full-stack web apps for the servicing side of an auto lender: the tools the business uses to manage loans after they are made, from vehicle recovery to valuations and reporting.',
-    stack: ['C# / .NET', 'Angular', 'AWS', 'SQL', 'Bamboo'],
+    stack: ['C# / .NET', 'Angular', 'Python', 'AWS', 'SQL', 'Bamboo'],
     impact: [
       { value: '$2.9M', label: 'in business value from faster vehicle recovery, with new repossession logic in .NET' },
       { value: '$500k', label: 'a year in revenue from an Angular front end on a vehicle valuation API' },
       { value: '98%', label: 'shorter load times from rewriting database queries and lazy loading' },
     ],
     points: [
-      'Architected cloud applications on .NET, Angular and AWS, built to scale and deploy reliably',
+      'Architected and built cloud and on-prem applications with .NET, Angular and Python',
       'Built and maintained the Bamboo CI/CD pipelines, with SonarQube and JFrog Xray checking code quality and security before every release',
     ],
   },
@@ -99,11 +101,11 @@ export const projects = [
   {
     name: 'DriveWise',
     kind: 'iOS app',
-    stack: ['Swift', 'SwiftUI', 'MapKit', 'MVVM'],
+    stack: ['Swift', 'SwiftUI', 'MapKit', 'WeatherKit', 'Python'],
     description:
-      'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, flight arrivals, local events and restaurant density.',
+      'Helps rideshare and delivery drivers decide where to go next. It scores every zone in real time from weather, traffic, airport rush hours, local events and restaurant density, with the scoring calibrated and tested against 169 million real rideshare trips from 2025–2026 in New York and Chicago.',
     screens: [
-      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map of Boise, with Boise Towne Square selected: high demand for DoorDash and the live signals behind it' },
+      { label: 'Demand map', image: drivewise, alt: 'DriveWise demand map with a shopping mall selected: high demand for DoorDash and the live signals behind it' },
       { label: 'Forecast', image: drivewiseForecast, alt: "DriveWise forecast: progress toward the daily goal, the best move right now and today's best window" },
       { label: 'Analytics', image: drivewiseAnalytics, alt: 'DriveWise analytics: earnings for the last 7 days, the best app and start time, and profit after costs by app' },
       { label: 'Log shift', image: drivewiseLog, alt: 'DriveWise form for logging a shift: the app, other apps running, start and end time, and pay' },
@@ -121,13 +123,18 @@ export const projects = [
       'A private dashboard that brings bank, brokerage, crypto and loan accounts into one view. Data stays encrypted behind a master password, and a built-in MCP server lets Claude answer questions about spending and net worth.',
     screens: [
       { label: 'Dashboard', image: financetracker, alt: 'FinanceTracker dashboard with net worth, where the money sits, and upcoming payments (demo data)' },
+      { label: 'Ask: spending', image: financetrackerAskSpending, alt: "FinanceTracker's Ask page answering how much was spent last month by category, with a table of categories and the lookup it used (demo data)" },
+      { label: 'Ask: payoff', image: financetrackerAskLoan, alt: "FinanceTracker's Ask page answering when the car loan is paid off with $100 extra a month, and how much of net worth is in crypto (demo data)" },
       { label: 'Transactions', image: financetrackerTransactions, alt: 'FinanceTracker transactions, with search and filters by account and category (demo data)' },
       { label: 'Debts', image: financetrackerDebts, alt: 'FinanceTracker debts, showing where an extra dollar saves the most interest (demo data)' },
       { label: 'Investments', image: financetrackerInvestments, alt: 'FinanceTracker investments, with value by account (demo data)' },
     ],
     shape: 'wide',
     size: [1600, 1200],
-    links: [],
+    links: [
+      { label: 'Live demo', href: 'https://logan-finance-demo.onrender.com' },
+      { label: 'Code on GitHub', href: 'https://github.com/loganthompson96/FinanceTracker' },
+    ],
     color: '#FFD7B5',
   },
   {
@@ -135,15 +142,15 @@ export const projects = [
     kind: 'Full-stack web app',
     stack: ['React', 'Node', 'Express', 'PostgreSQL'],
     description:
-      'Season standings for a recurring home game. Players log their own results, admins close each night only once it balances to zero, and access is by invitation.',
+      'All-time standings and player history for a recurring home game. Players log their own results, admins close each night and check it adds up to zero, and access is by one-time invite links. Money is kept in exact cents and the database enforces the rules.',
     screens: [
       { label: 'Tonight', image: pokertracker, alt: "PokerTracker's Tonight page, with a player's result shown on a playing card (demo data)" },
-      { label: 'Standings', image: pokertrackerStandings, alt: "PokerTracker season standings, with each player's nights, average and total (demo data)" },
+      { label: 'Standings', image: pokertrackerStandings, alt: "PokerTracker overall standings, with each player's nights, average and total (demo data)" },
       { label: 'Nights', image: pokertrackerNights, alt: 'PokerTracker list of past nights and tournaments (demo data)' },
     ],
     shape: 'wide',
     size: [1600, 1200],
-    links: [],
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/loganthompson96/PokerTracker' }],
     color: '#FF8C69',
   },
   {

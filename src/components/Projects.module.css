@@ -163,9 +163,47 @@
   inset: 0;
 }
 
+/* The big screen is a button: clicking it opens the screen full size. */
 .main {
   position: absolute;
   inset: 0 0 120px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.main:focus-visible {
+  outline: 3px solid var(--ocean);
+  outline-offset: -10px;
+  border-radius: 20px;
+}
+
+.enlarge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: -3px 3px 0 var(--ink);
+  opacity: 0.85;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.main:hover .enlarge,
+.main:focus-visible .enlarge {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 /* The big screen: every screen is stacked here, and the one shown fades and settles into place. */
@@ -183,17 +221,26 @@
   transform: translate(-50%, -50%);
 }
 
+/*
+ * The box is given an iPhone's shape, so the width never comes from the image's own pixel width
+ * (Safari can do that for a percentage height, stretching the screenshot). Cover keeps it unstretched.
+ */
 .shot.phone {
   height: 88%;
+  width: auto;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
   border-radius: 24px;
   box-shadow: 0 0 0 5px var(--ocean);
 }
 
+/* Fits inside the box whatever its shape, so no side of the page gets cut off. */
 .shot.wide {
-  width: 84%;
-  max-height: 88%;
-  object-fit: cover;
-  object-position: top left;
+  width: auto;
+  height: auto;
+  max-width: 88%;
+  max-height: 86%;
   border-radius: 10px;
   box-shadow: 0 0 0 4px var(--ocean);
 }
@@ -207,12 +254,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  container: strip / inline-size;
   background: rgb(6 42 58 / 0.12);
 }
 
 .thumb {
   position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -237,8 +289,31 @@
   box-shadow: 0 0 0 2px var(--ocean);
 }
 
+/* Wide thumbnails shrink to fit when a project has many screens or the stage is narrow. */
+.thumb:has(> img.wide) {
+  flex-basis: 84px;
+}
+
 .thumb img.wide {
-  height: 62px;
+  width: 100%;
+  max-width: 84px;
+  height: auto;
+}
+
+.thumb > span:not(.timer) {
+  width: max-content;
+  white-space: nowrap;
+}
+
+/* When the strip is too narrow for every label, only the current screen's shows, in full. */
+@container strip (max-width: 660px) {
+  .thumb > span:not(.timer) {
+    visibility: hidden;
+  }
+
+  .thumb.on > span:not(.timer) {
+    visibility: visible;
+  }
 }
 
 .thumb:hover {
@@ -401,4 +476,90 @@
     width: min(82vw, 560px);
     height: auto;
   }
+}
+
+/* A screen in a phone's row is a button too, opening it full size. */
+.open {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 12px;
+}
+
+.open:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 4px;
+}
+
+/* Full size: the screen as big as the window allows, with arrows to step through the rest. */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.lightbox::backdrop {
+  background: rgb(6 42 58 / 0.94);
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1600px);
+  max-height: calc(100vh - 150px);
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px var(--paper);
+  cursor: default;
+}
+
+.lightbox img.phone {
+  border-radius: 26px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+
+.zoomBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  cursor: default;
+}
+
+.zoomBar p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 140px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.zoomBar p span {
+  font-size: 13px;
+  opacity: 0.75;
 }

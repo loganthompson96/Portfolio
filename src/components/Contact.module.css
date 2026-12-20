@@ -14,6 +14,10 @@
   margin: 0 0 44px;
   font-size: clamp(56px, 14vw, 210px);
   line-height: 0.82;
+  /* Cut out in white like the Experience and Education headings. */
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: -6px 6px 0 var(--ink);
 }
 
 .cards {

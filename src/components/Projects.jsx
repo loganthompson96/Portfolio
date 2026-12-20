@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, sectionColors } from '../content.js';
 import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
+import Icon from './Icon.jsx';
 import styles from './Projects.module.css';
+import stickers from './Sticker.module.css';
 
 /** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
 const NARROW = '(max-width: 820px), (max-height: 600px)';
@@ -10,7 +12,8 @@ const NARROW = '(max-width: 820px), (max-height: 600px)';
  * A pinned showcase: the section holds still for one screen-height per project.
  * Project names on the left light up in turn, and each project's panel rises over the last
  * behind a wavy edge. In each panel one big screen plays through the app's screens; the bar
- * under the current thumbnail times it, so hovering pauses both. Clicking a thumbnail shows it.
+ * under the current thumbnail times it, so hovering pauses both. Clicking a thumbnail shows it,
+ * and clicking the big screen (or a screen in a phone's row) opens it full size.
  */
 export default function Projects() {
   const sectionRef = useRef(null);
@@ -20,6 +23,26 @@ export default function Projects() {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [shown, setShown] = useState(() => projects.map(() => 0));
+  // The screen open full size: { p: project, k: screen }, or null.
+  const [zoom, setZoom] = useState(null);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!zoom || !dialog || dialog.open) return;
+    if (dialog.showModal) dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }, [zoom]);
+
+  const closeZoom = () => {
+    const dialog = dialogRef.current;
+    if (dialog?.close) dialog.close();
+    else {
+      dialog?.removeAttribute('open');
+      setZoom(null);
+    }
+  };
+  const stepZoom = (d) => setZoom((z) => z && { p: z.p, k: wrapScreen(z.k + d, projects[z.p].screens.length) });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -196,16 +219,23 @@ export default function Projects() {
                     galleriesRef.current[i] = el;
                   }}
                 >
-                  {project.screens.map((screen) => (
+                  {project.screens.map((screen, k) => (
                     <figure key={screen.label}>
-                      <img
-                        className={styles[project.shape]}
-                        src={screen.image}
-                        alt={screen.alt}
-                        width={project.size[0]}
-                        height={project.size[1]}
-                        loading="lazy"
-                      />
+                      <button
+                        type="button"
+                        className={styles.open}
+                        aria-label={`${screen.alt}. View full size`}
+                        onClick={() => setZoom({ p: i, k })}
+                      >
+                        <img
+                          className={styles[project.shape]}
+                          src={screen.image}
+                          alt={screen.alt}
+                          width={project.size[0]}
+                          height={project.size[1]}
+                          loading="lazy"
+                        />
+                      </button>
                       <figcaption>{screen.label}</figcaption>
                     </figure>
                   ))}
@@ -221,11 +251,16 @@ export default function Projects() {
               ref={(el) => {
                 layersRef.current[i] = el;
               }}
-              className={`${styles.layer} ${i === active && inView ? styles.live : ''}`}
+              className={`${styles.layer} ${i === active && inView && !zoom ? styles.live : ''}`}
               style={{ background: project.color, clipPath: i === 0 ? undefined : 'inset(100% 0 0 0)' }}
               inert={i !== active}
             >
-              <div className={styles.main}>
+              <button
+                type="button"
+                className={styles.main}
+                aria-label={`${project.screens[shown[i]].alt}. View full size`}
+                onClick={() => setZoom({ p: i, k: shown[i] })}
+              >
                 {project.screens.map((screen, k) => (
                   <img
                     key={screen.label}
@@ -236,7 +271,11 @@ export default function Projects() {
                     alt={k === shown[i] ? screen.alt : ''}
                   />
                 ))}
-              </div>
+                <span className={styles.enlarge} aria-hidden="true">
+                  <Icon name="expand" size={14} />
+                  <span>Full size</span>
+                </span>
+              </button>
               <div className={styles.strip} role="group" aria-label={`${project.name} screens`}>
                 {project.screens.map((screen, k) => (
                   <button
@@ -245,6 +284,7 @@ export default function Projects() {
                     className={`${styles.thumb} ${k === shown[i] ? styles.on : ''}`}
                     aria-current={k === shown[i] ? 'true' : undefined}
                     onClick={() => showScreen(i, k)}
+                    title={screen.label}
                   >
                     <img
                       className={styles[project.shape]}
@@ -263,6 +303,48 @@ export default function Projects() {
           ))}
         </div>
       </div>
+      <dialog
+        ref={dialogRef}
+        className={styles.lightbox}
+        aria-label={zoom ? `${projects[zoom.p].name}: ${projects[zoom.p].screens[zoom.k].label}` : 'Screenshot'}
+        onClose={() => setZoom(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeZoom();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') stepZoom(-1);
+          if (e.key === 'ArrowRight') stepZoom(1);
+        }}
+      >
+        {zoom && (
+          <>
+            <button type="button" className={`${stickers.sticker} ${styles.close}`} style={{ '--t': '2deg' }} onClick={closeZoom}>
+              Close
+            </button>
+            <img
+              className={styles[projects[zoom.p].shape]}
+              src={projects[zoom.p].screens[zoom.k].image}
+              alt={projects[zoom.p].screens[zoom.k].alt}
+              width={projects[zoom.p].size[0]}
+              height={projects[zoom.p].size[1]}
+            />
+            <div className={styles.zoomBar}>
+              <button type="button" className={stickers.sticker} style={{ '--t': '-2deg' }} onClick={() => stepZoom(-1)} aria-label="Previous screen">
+                <Icon name="left" size={18} />
+              </button>
+              <p>
+                <strong>{projects[zoom.p].screens[zoom.k].label}</strong>
+                <span>
+                  {zoom.k + 1} of {projects[zoom.p].screens.length}
+                </span>
+              </p>
+              <button type="button" className={stickers.sticker} style={{ '--t': '2deg' }} onClick={() => stepZoom(1)} aria-label="Next screen">
+                <Icon name="right" size={18} />
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </section>
   );
 }

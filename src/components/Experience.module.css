@@ -1,5 +1,7 @@
+/* Navy text, with the heading, company names and numbers cut out in white like the stickers. */
 .section {
   position: relative;
+  color: var(--ocean);
 }
 
 .body {
@@ -13,6 +15,9 @@
   margin: 0 0 48px;
   font-size: clamp(72px, 10vw, 150px);
   line-height: 0.85;
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: -6px 6px 0 var(--ink);
 }
 
 /*
@@ -27,7 +32,7 @@
     'main side';
   gap: 28px 64px;
   padding: 40px 0 48px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--ocean);
 }
 
 .head {
@@ -50,6 +55,9 @@
   line-height: 0.9;
   /* A clear step below the section title, so the two don't compete. */
   font-size: clamp(36px, 3.6vw, 54px);
+  color: var(--paper);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: -4px 4px 0 var(--ink);
 }
 
 /* Shown in place of a job's details until they're written. */
@@ -81,42 +89,63 @@
   font-weight: 600;
 }
 
-/* Who the work was for. */
+/* Who the work was for: a bold lead above the point stickers, with no box of its own. */
 .summary {
-  margin: 0;
+  margin: 0 0 26px;
   max-width: 60ch;
-  font-size: 20px;
-  line-height: 1.5;
-  font-weight: 600;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
+/*
+ * What I did, each point on its own white sticker, like the numbers beside it,
+ * with an arrow badge in the same colours as theirs.
+ */
 .points {
   list-style: none;
-  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
   padding: 0;
 }
 
 .points li {
   position: relative;
-  padding-left: 30px;
-  font-size: 17px;
-  line-height: 1.5;
+  padding: 14px 18px 14px 58px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: -5px 5px 0 0 var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-.points li + li {
-  margin-top: 12px;
-}
-
-/* A bold arrow for each bullet. */
+/* The badge: a coloured circle holding a bold arrow. */
 .points li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.32em;
-  width: 18px;
-  height: 18px;
-  background: no-repeat center / 18px
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  left: 16px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: no-repeat center / 14px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E"),
+    var(--sand);
+}
+
+.points li:nth-child(3n + 2)::before {
+  background-color: var(--seafoam);
+}
+
+.points li:nth-child(3n)::before {
+  background-color: var(--coral);
 }
 
 /* The headline numbers, each on its own small sticker in a different colour, at a slight tilt. */
@@ -155,6 +184,25 @@
 .value {
   font-size: 50px;
   line-height: 0.85;
+  color: var(--paper);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: -4px 4px 0 var(--ink);
+}
+
+/*
+ * White like the digits, but smaller, raised, and in the wider bold face so its thin middle stroke
+ * stays open. The outline is painted under the fill, so it edges the $ instead of eating into it.
+ */
+.currency {
+  margin-right: 0.06em;
+  color: var(--paper);
+  font-stretch: 100%;
+  font-weight: 800;
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: -3px 3px 0 var(--ink);
 }
 
 .label {
@@ -175,7 +223,7 @@
 .stack li {
   padding: 5px 12px;
   border: 2px solid var(--ink);
-  background: var(--seafoam);
+  background: var(--paper);
   border-radius: 999px;
   font-size: 14px;
   font-weight: 700;

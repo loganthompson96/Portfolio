@@ -51,7 +51,17 @@ export default function Experience() {
                     <ul className={styles.impact} aria-label="Impact">
                       {job.impact.map((item) => (
                         <li key={item.value}>
-                          <span className={`${styles.value} display`}>{item.value}</span> <span className={styles.label}>{item.label}</span>
+                          <span className={`${styles.value} display`}>
+                            {/* A leading $ is drawn smaller and solid, so the outline doesn't clog it. */}
+                            {item.value.startsWith('$') ? (
+                              <>
+                                <span className={styles.currency}>$</span>
+                                {item.value.slice(1)}
+                              </>
+                            ) : (
+                              item.value
+                            )}
+                          </span> <span className={styles.label}>{item.label}</span>
                         </li>
                       ))}
                     </ul>

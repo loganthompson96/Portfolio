@@ -82,3 +82,82 @@ a:focus-visible {
   position: relative;
   z-index: 1;
 }
+
+/*
+ * The tide that carries you to a section (TideJump.jsx): the screen you're going to rises
+ * over the one you're on, behind a drifting wave edge, while the old one sinks away.
+ */
+html.tide::view-transition-group(root) {
+  animation: none;
+}
+
+html.tide::view-transition-old(root) {
+  animation: tide-out 800ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+html.tide::view-transition-new(root) {
+  mix-blend-mode: normal;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 70' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C60 8 120 8 180 35 S300 62 360 35 S480 8 540 35 S660 62 720 35 V70 H0 Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 70' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C60 8 120 8 180 35 S300 62 360 35 S480 8 540 35 S660 62 720 35 V70 H0 Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  -webkit-mask-size: 720px 70px, 100% 100%;
+  mask-size: 720px 70px, 100% 100%;
+  -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-repeat: repeat-x, no-repeat;
+  animation: tide-in 800ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+/* The wave edge climbs from below the screen to above it, drifting sideways as it goes. */
+@keyframes tide-in {
+  from {
+    -webkit-mask-position: 0 100vh, 0 calc(100vh + 69px);
+    mask-position: 0 100vh, 0 calc(100vh + 69px);
+    transform: translateY(12vh);
+  }
+  to {
+    -webkit-mask-position: -720px -70px, 0 -1px;
+    mask-position: -720px -70px, 0 -1px;
+    transform: none;
+  }
+}
+
+@keyframes tide-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-18vh);
+  }
+}
+
+/* Going back up the page, the tide comes down from the top: the wave is flipped and runs the other way. */
+html.tide.tide-down::view-transition-old(root) {
+  animation-name: tide-out-down;
+}
+
+html.tide.tide-down::view-transition-new(root) {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 70' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C60 8 120 8 180 35 S300 62 360 35 S480 8 540 35 S660 62 720 35 V0 H0 Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 70' preserveAspectRatio='none'%3E%3Cpath d='M0 35 C60 8 120 8 180 35 S300 62 360 35 S480 8 540 35 S660 62 720 35 V0 H0 Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+  animation-name: tide-in-down;
+}
+
+@keyframes tide-in-down {
+  from {
+    -webkit-mask-position: 0 -70px, 0 calc(-100vh - 69px);
+    mask-position: 0 -70px, 0 calc(-100vh - 69px);
+    transform: translateY(-12vh);
+  }
+  to {
+    -webkit-mask-position: 720px 100vh, 0 1px;
+    mask-position: 720px 100vh, 0 1px;
+    transform: none;
+  }
+}
+
+@keyframes tide-out-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(18vh);
+  }
+}

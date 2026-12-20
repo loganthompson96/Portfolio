@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import App from '../App.jsx';
 import { jobs, person, projects, sectionColors } from '../content.js';
 
@@ -99,5 +99,38 @@ describe('App', () => {
     const colored = Array.from(container.querySelectorAll('[data-bg]'));
     expect(colored.map((el) => el.id)).toEqual(Object.keys(sectionColors));
     expect(colored.map((el) => el.dataset.bg)).toEqual(Object.values(sectionColors));
+  });
+
+  it('carries you to a section on a tide, inside a view transition', async () => {
+    let finish;
+    document.startViewTransition = vi.fn((update) => {
+      update();
+      return { finished: new Promise((resolve) => (finish = resolve)) };
+    });
+    try {
+      render(<App />);
+      const bar = screen.getAllByRole('navigation', { name: 'Sections' })[0];
+      fireEvent.click(within(bar).getByRole('link', { name: 'Projects' }));
+      expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+      expect(window.location.hash).toBe('#projects');
+      expect(document.documentElement).toHaveClass('tide');
+      await act(async () => finish());
+      expect(document.documentElement).not.toHaveClass('tide');
+    } finally {
+      delete document.startViewTransition;
+      window.location.hash = '';
+    }
+  });
+
+  it('opens the big screen full size and steps through the rest', () => {
+    render(<App />);
+    const [drivewise] = projects;
+    fireEvent.click(screen.getAllByRole('button', { name: `${drivewise.screens[0].alt}. View full size` })[0]);
+    const dialog = screen.getByRole('dialog', { name: `${drivewise.name}: ${drivewise.screens[0].label}` });
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Next screen' }));
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: /DriveWise/ })).not.toBeInTheDocument();
   });
 });
