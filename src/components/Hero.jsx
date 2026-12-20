@@ -56,9 +56,10 @@ export default function Hero() {
           </span>
         ))}
       </h1>
-      <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" data-splash />
+      {/* On a phone the photo, card and links are dealt in like the rest of the page. */}
+      <img className={styles.me} src={portrait} alt={person.name} width="400" height="600" data-deal="narrow" data-splash />
       {/* After the photo, so on a phone the card can tuck over its bottom edge. */}
-      <p className={styles.intro} data-splash>{person.intro}</p>
+      <p className={styles.intro} data-deal="narrow" data-splash>{person.intro}</p>
       <nav className={styles.cta} aria-label="Quick links">
         {QUICK.map(({ href, label, icon, color, tilt, external }) => (
           <a
@@ -66,6 +67,7 @@ export default function Hero() {
             className={`${stickers.sticker} ${color ? stickers[color] : ''}`}
             style={{ '--t': tilt }}
             href={href}
+            data-deal="narrow"
             data-splash
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >

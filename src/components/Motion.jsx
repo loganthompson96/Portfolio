@@ -47,7 +47,7 @@ export default function Motion() {
     const narrow = window.matchMedia?.(NARROW);
     const start = () => {
       stop();
-      // data-deal="narrow" and "wide" are for only one of the two Projects layouts.
+      // data-deal="narrow" is only for the phone layout, "wide" only for the desktop one.
       const other = narrow?.matches ? 'wide' : 'narrow';
       cards = Array.from(document.querySelectorAll('[data-deal]')).filter((el) => el.dataset.deal !== other);
       const dealer = new IntersectionObserver(
