@@ -26,6 +26,8 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/loganthompson96/',
   // Served from public/. Replace that file to update the resume.
   resume: './Logan-Thompson-Resume.pdf',
+  // The page that shows the resume, with a way back to the portfolio.
+  resumePage: './resume.html',
 };
 
 /*

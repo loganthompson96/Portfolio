@@ -23,6 +23,8 @@ const PATHS = {
     </>
   ),
   hello: <path d="M4 5h16v11H9l-5 4z" />,
+  back: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
 };
 

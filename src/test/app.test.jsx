@@ -30,16 +30,19 @@ describe('App', () => {
     for (const link of screen.getAllByRole('link', { name: 'LinkedIn' })) expect(link).toHaveAttribute('href', person.linkedin);
   });
 
-  it('opens the resume from the quick links and Say hello', () => {
+  it('opens the resume page, in the same tab, from the quick links and Say hello', () => {
     render(<App />);
-    expect(screen.getByRole('link', { name: 'View my resume' })).toHaveAttribute('href', person.resume);
-    expect(screen.getByRole('link', { name: 'Resume View the PDF' })).toHaveAttribute('href', person.resume);
+    for (const name of ['View my resume', 'Resume View the PDF']) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('href', person.resumePage);
+      expect(link).not.toHaveAttribute('target');
+    }
   });
 
   it('opens every link to another site in a new tab', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
-    const outside = Array.from(document.querySelectorAll('a[href]')).filter((a) => !/^(#|mailto:)/.test(a.getAttribute('href')));
+    const outside = Array.from(document.querySelectorAll('a[href]')).filter((a) => !/^(#|mailto:)/.test(a.getAttribute('href')) && a.getAttribute('href') !== person.resumePage);
     expect(outside.length).toBeGreaterThan(5);
     for (const link of outside) {
       expect(link).toHaveAttribute('target', '_blank');

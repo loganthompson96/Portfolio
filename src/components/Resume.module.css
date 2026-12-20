@@ -1,0 +1,91 @@
+.page {
+  min-height: 100vh;
+  background: var(--seafoam);
+  color: var(--ink);
+}
+
+/* The two buttons stay at the top while the resume scrolls under them. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 6vw;
+  background: var(--seafoam);
+  border-bottom: 2px solid var(--ink);
+}
+
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+}
+
+.holder {
+  display: grid;
+  gap: 32px;
+}
+
+/* Each page, cut out like the stickers: white edge and a hard black shadow. */
+.sheet {
+  position: relative;
+  width: 100%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: -8px 8px 0 0 var(--ink);
+  overflow: hidden;
+}
+
+.sheet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The PDF's own links, laid over the drawing of the page. */
+.hotspot {
+  position: absolute;
+  border-radius: 3px;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  outline: 2px solid var(--ink);
+  background: rgb(255 140 105 / 0.2);
+}
+
+.status {
+  margin: 24px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status a {
+  color: inherit;
+  font-weight: 800;
+}
+
+@media (max-width: 820px) {
+  .bar {
+    padding: 16px 20px;
+  }
+
+  .bar a {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .main {
+    padding: 28px 16px 56px;
+  }
+
+  .sheet {
+    border-width: 2px;
+    box-shadow: -5px 5px 0 0 var(--ink);
+  }
+}

@@ -10,7 +10,7 @@ const TILTS = [8, -11, 14, -17, 9, -12, 15, -18];
 
 // The same links, in the same order, as the cards in Say hello. Resume is the main one, so it's black.
 const QUICK = [
-  { href: person.resume, label: 'View my resume', icon: 'doc', color: 'black', tilt: '-3deg', external: true },
+  { href: person.resumePage, label: 'View my resume', icon: 'doc', color: 'black', tilt: '-3deg' },
   { href: `mailto:${person.email}`, label: 'Email me', icon: 'mail', color: 'sand', tilt: '2deg' },
   { href: person.github, label: 'GitHub', icon: 'code', color: 'teal', tilt: '-2deg', external: true },
   { href: person.linkedin, label: 'LinkedIn', icon: 'linkedin', color: '', tilt: '3deg', external: true },
