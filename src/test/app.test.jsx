@@ -271,7 +271,17 @@ describe('App', () => {
     expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Next screen' }));
     expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    const swipe = (x, y) => {
+      fireEvent.touchStart(dialog, { touches: [{ clientX: 200, clientY: 200 }] });
+      fireEvent.touchEnd(dialog, { touches: [], changedTouches: [{ clientX: 200 + x, clientY: 200 + y }] });
+    };
+    swipe(120, 5);
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[0].alt })).toBeInTheDocument();
+    swipe(-120, 5);
+    expect(within(dialog).getByRole('img', { name: drivewise.screens[1].alt })).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog', { name: /DriveWise/ })).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
   });
 });

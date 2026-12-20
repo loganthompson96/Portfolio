@@ -43,3 +43,10 @@ export function waveClip(rise, phase) {
 
 /** On a narrow or short screen the showcase stops pinning and lists each project in turn. Matches Projects.module.css. */
 export const NARROW = '(max-width: 820px), (max-height: 600px)';
+
+/** What a finger that moved (dx, dy) meant: 'next', 'previous', 'close', or null for a tap or a stray drag. */
+export function swipeOf(dx, dy) {
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) return dx < 0 ? 'next' : 'previous';
+  if (dy > 80 && dy > Math.abs(dx) * 1.3) return 'close';
+  return null;
+}

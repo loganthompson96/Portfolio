@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, sectionColors } from '../content.js';
-import { NARROW, activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
+import { NARROW, activeProject, progressFor, screenshotRise, showcaseProgress, swipeOf, waveClip, wrapScreen } from '../lib/showcase.js';
 import Icon from './Icon.jsx';
 import styles from './Projects.module.css';
 import stickers from './Sticker.module.css';
@@ -20,9 +20,20 @@ export default function Projects() {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [shown, setShown] = useState(() => projects.map(() => 0));
-  // The screen open full size: { p: project, k: screen }, or null.
+  // The screen open full size: { p: project, k: screen, from: the side it came in from }, or null.
   const [zoom, setZoom] = useState(null);
   const dialogRef = useRef(null);
+  const touch = useRef(null);
+  const open = Boolean(zoom);
+
+  // The page behind stays put while a screen is open.
+  useEffect(() => {
+    if (!open) return undefined;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -39,7 +50,24 @@ export default function Projects() {
       setZoom(null);
     }
   };
-  const stepZoom = (d) => setZoom((z) => z && { p: z.p, k: wrapScreen(z.k + d, projects[z.p].screens.length) });
+  const stepZoom = (d) => setZoom((z) => z && { p: z.p, k: wrapScreen(z.k + d, projects[z.p].screens.length), from: d });
+
+  // On a touch screen: swipe sideways for the next or previous screen, or down to close.
+  const onTouchStart = (e) => {
+    const [t] = e.touches;
+    touch.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  };
+  const onTouchEnd = (e) => {
+    const from = touch.current;
+    touch.current = null;
+    // Zoomed in with two fingers, a drag looks around the screen instead.
+    if (!from || e.touches.length > 0 || (window.visualViewport?.scale ?? 1) > 1.05) return;
+    const [t] = e.changedTouches;
+    const swipe = swipeOf(t.clientX - from.x, t.clientY - from.y);
+    if (swipe === 'next') stepZoom(1);
+    if (swipe === 'previous') stepZoom(-1);
+    if (swipe === 'close') closeZoom();
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -312,6 +340,11 @@ export default function Projects() {
         onClick={(e) => {
           if (e.target === e.currentTarget) closeZoom();
         }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={() => {
+          touch.current = null;
+        }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') stepZoom(-1);
           if (e.key === 'ArrowRight') stepZoom(1);
@@ -323,7 +356,9 @@ export default function Projects() {
               Close
             </button>
             <img
-              className={styles[projects[zoom.p].shape]}
+              key={zoom.k}
+              className={`${styles[projects[zoom.p].shape]} ${zoom.from ? styles.slide : ''}`}
+              style={{ '--from': zoom.from }}
               src={projects[zoom.p].screens[zoom.k].image}
               alt={projects[zoom.p].screens[zoom.k].alt}
               width={projects[zoom.p].size[0]}

@@ -496,27 +496,36 @@
   outline-offset: 4px;
 }
 
-/* Full size: the screen as big as the window allows, with arrows to step through the rest. */
+/*
+ * Full size: Close, then the screen as big as fits, then arrows to step through the rest. Each has a row
+ * of its own, so nothing overlaps. dvh is the height Safari's toolbars leave free; vh would run under them.
+ */
 .lightbox {
-  width: 100vw;
+  position: fixed;
+  inset: 0;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 24px;
+  padding: 18px 24px 22px;
   box-sizing: border-box;
   border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
   background: transparent;
   color: var(--paper);
   cursor: zoom-out;
 }
 
 .lightbox[open] {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 20px;
+  align-items: center;
+  justify-items: center;
 }
 
 .lightbox::backdrop {
@@ -528,20 +537,34 @@
   width: auto;
   height: auto;
   max-width: min(100%, 1600px);
-  max-height: calc(100vh - 150px);
+  max-height: 100%;
   border-radius: 10px;
   box-shadow: 0 0 0 4px var(--paper);
   cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .lightbox img.phone {
   border-radius: 26px;
 }
 
+/* Stepping through, a screen comes in from the side you're heading to. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    animation: slide 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--from) * 70px));
+  }
+}
+
 .close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
+  justify-self: end;
 }
 
 .zoomBar {
@@ -564,4 +587,36 @@
 .zoomBar p span {
   font-size: 13px;
   opacity: 0.75;
+}
+
+/* A phone on its side: the screen takes the full height, with the buttons beside it. */
+@media (max-height: 500px) {
+  .lightbox[open] {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .lightbox img {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .close {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .zoomBar {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+  }
+
+  .zoomBar p {
+    order: -1;
+    width: 100%;
+  }
 }

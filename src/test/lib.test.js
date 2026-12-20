@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { WAVE_REACH, inkFor, sectionAt, stir, tideLineY, waveEdgeY, waveSwell } from '../lib/scene.js';
-import { activeProject, progressFor, screenshotRise, showcaseProgress, waveClip, wrapScreen } from '../lib/showcase.js';
+import { activeProject, progressFor, screenshotRise, showcaseProgress, swipeOf, waveClip, wrapScreen } from '../lib/showcase.js';
 
 describe('section waves', () => {
   it('is flat when a section has just appeared and once it reaches the top', () => {
@@ -45,6 +45,13 @@ describe('background lines', () => {
 });
 
 describe('projects showcase', () => {
+  it('reads a swipe, and leaves taps and stray drags alone', () => {
+    expect(swipeOf(-90, 20)).toBe('next');
+    expect(swipeOf(90, -20)).toBe('previous');
+    expect(swipeOf(10, 140)).toBe('close');
+    for (const [dx, dy] of [[0, 0], [12, 8], [60, 60], [0, -200]]) expect(swipeOf(dx, dy)).toBeNull();
+  });
+
   it('runs from 0 to 1 while the section is pinned', () => {
     expect(showcaseProgress(100, 4000, 1000)).toBe(0);
     expect(showcaseProgress(-1500, 4000, 1000)).toBe(0.5);
