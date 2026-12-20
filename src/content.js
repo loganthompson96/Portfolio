@@ -47,7 +47,7 @@ export const sectionColors = {
 };
 
 /*
- * location: shown beside the role. note: a sticker shown while a job has no numbers or technologies yet. summary: who you built for. stack: technology tags.
+ * location: shown beside the role. note: a sticker after the numbers, or in their place while a job has none. summary: who you built for. stack: technology tags.
  * impact: the headline numbers, value big and label small. points: the rest of the work, briefly.
  * Leave a list empty to hide it.
  */
@@ -57,10 +57,13 @@ export const jobs = [
     role: 'Software Engineer',
     dates: 'Jun 2026 – Present',
     note: 'Just started: more soon',
-    summary: '[One or two sentences on which team you are on, what you build at WinCo and who uses it.]',
-    stack: [],
-    impact: [],
-    points: ["[A project or result you're proud of]", '[Another one, with a number if you have it]'],
+    summary:
+      "Develop and maintain the retail software behind WinCo's grocery stores. Using agentic AI development to analyze, extend and improve a long-standing codebase.",
+    stack: ['RPGLE / AS400', 'Python', 'C# / .NET', 'React', 'Agentic coding'],
+    impact: [{ value: '140+', label: 'grocery stores run on the software I help develop' }],
+    points: [
+      'Built an AI skill grounded in source code and internal documentation, so developers and admins can ask how a system works and troubleshoot tickets',
+    ],
   },
   {
     company: 'American Credit Acceptance',

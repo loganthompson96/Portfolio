@@ -48,6 +48,8 @@
 
 .side {
   grid-area: side;
+  display: flex;
+  flex-direction: column;
 }
 
 .name {
@@ -60,9 +62,37 @@
   text-shadow: -4px 4px 0 var(--ink);
 }
 
-/* Shown in place of a job's details until they're written. */
+/* Shown in place of a job's details until they're written, then in place of its numbers. */
 .note {
   margin: 26px 0 0 6px;
+}
+
+/* As tall as a row of number stickers, with the note in the middle. */
+.noteSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+}
+
+/* A job with only a note on the right: its column runs from line to line, with the note in the very middle. */
+.noteOnly {
+  grid-template-areas:
+    'head side'
+    'main side';
+}
+
+.noteOnly .side {
+  margin: -40px 0 -48px;
+}
+
+.noteOnly .noteSlot {
+  flex: 1;
+  min-height: 0;
+}
+
+.noteSlot .note {
+  margin: 0;
 }
 
 /* Role, location and dates on one line, with a slash between. */
@@ -181,6 +211,25 @@
   rotate: -1deg;
 }
 
+/* The note after the numbers: its own sticker, so no box around it, in the middle of the space they leave. */
+.impact li.noteItem:last-child {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  rotate: none;
+}
+
+.noteItem .note {
+  margin: 0;
+}
+
+.impact li.noteItem:nth-child(2) {
+  grid-column: 2 / -1;
+}
+
 .value {
   font-size: 50px;
   line-height: 0.85;
@@ -216,8 +265,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 34px 0 0;
+  margin: 0;
   padding: 0;
+}
+
+/* Beside the points, the technologies sit midway between the numbers and the bottom of the last point. */
+.side .stack {
+  flex: 1;
+  justify-content: center;
+  align-content: center;
+  padding: 34px 0;
 }
 
 .stack li {
@@ -232,6 +289,15 @@
 
 /* On a narrower desktop the three numbers stack, so their labels keep room to read. */
 @media (max-width: 1180px) {
+  .impact li.noteItem:nth-child(2) {
+    grid-column: auto;
+  }
+
+  /* Stacked numbers run past the points, so the technologies just follow them. */
+  .side .stack {
+    padding-bottom: 0;
+  }
+
   .impact {
     grid-template-columns: 1fr;
   }
@@ -274,6 +340,20 @@
 
   .impact {
     gap: 20px;
+  }
+
+  /* One column on a phone: the note sits midway between the technologies and the line below. */
+  .noteOnly {
+    grid-template-areas: 'head' 'main' 'side';
+  }
+
+  .noteOnly .side {
+    margin: -20px 0 -44px;
+  }
+
+  .noteSlot {
+    min-height: 0;
+    padding: 36px 0;
   }
 
   /* On a phone the label goes under its number, so it gets the sticker's full width. */

@@ -16,9 +16,23 @@ export default function Experience() {
           {jobs.map((job) => {
             const summary = filled(job.summary) ? job.summary : '';
             const points = job.points.filter(filled);
-            const hasSide = job.impact.length > 0 || job.stack.length > 0;
+            const hasMain = Boolean(summary) || points.length > 0;
+            // With no points written, the technologies take their place under the summary.
+            const tagsInMain = hasMain && points.length === 0;
+            const stack = job.stack.length > 0 && (
+              <ul className={styles.stack} aria-label={`Technologies used at ${job.company}`}>
+                {job.stack.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            );
+            const note = job.note && (
+              <p className={`${stickers.sticker} ${stickers.seafoam} ${styles.note}`} style={{ '--t': '-2deg' }}>
+                {job.note}
+              </p>
+            );
             return (
-              <article key={job.company} className={styles.job}>
+              <article key={job.company} className={`${styles.job} ${tagsInMain && note && job.impact.length === 0 ? styles.noteOnly : ''}`}>
                 <header className={styles.head}>
                   <h3 className={`${styles.name} display`}>{job.company}</h3>
                   <p className={styles.role}>
@@ -28,13 +42,10 @@ export default function Experience() {
                       </span>
                     ))}
                   </p>
-                  {!hasSide && job.note && (
-                    <p className={`${stickers.sticker} ${stickers.sand} ${styles.note}`} style={{ '--t': '-2deg' }}>
-                      {job.note}
-                    </p>
-                  )}
+                  {/* With nothing written yet the note stands in for the details; otherwise it takes the numbers' place. */}
+                  {!hasMain && note}
                 </header>
-                {(summary || points.length > 0) && (
+                {hasMain && (
                   <div className={styles.main}>
                     {summary && <p className={styles.summary}>{summary}</p>}
                     {points.length > 0 && (
@@ -44,9 +55,11 @@ export default function Experience() {
                         ))}
                       </ul>
                     )}
+                    {tagsInMain && stack}
                   </div>
                 )}
                 <div className={styles.side}>
+                  {hasMain && job.impact.length === 0 && note && <div className={styles.noteSlot}>{note}</div>}
                   {job.impact.length > 0 && (
                     <ul className={styles.impact} aria-label="Impact">
                       {job.impact.map((item) => (
@@ -64,15 +77,10 @@ export default function Experience() {
                           </span> <span className={styles.label}>{item.label}</span>
                         </li>
                       ))}
+                      {hasMain && note && <li className={styles.noteItem}>{note}</li>}
                     </ul>
                   )}
-                  {job.stack.length > 0 && (
-                    <ul className={styles.stack} aria-label={`Technologies used at ${job.company}`}>
-                      {job.stack.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                  )}
+                  {!tagsInMain && stack}
                 </div>
               </article>
             );
